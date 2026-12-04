@@ -1,0 +1,3 @@
+-- Ubicación de publicidad: Banner Perfil Afiliado (perfil_afiliado, 620x620).
+-- No requiere ALTER: banner.ubicacion es VARCHAR(50).
+-- Fecha: 2026-07-26

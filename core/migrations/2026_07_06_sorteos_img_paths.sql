@@ -1,0 +1,2 @@
+-- Reorganización rutas de imágenes de sorteos bajo img/sorteos/
+-- La normalización de URLs se aplica vía apply_sorteos_img_paths.php

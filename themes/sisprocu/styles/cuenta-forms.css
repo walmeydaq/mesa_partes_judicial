@@ -1,0 +1,764 @@
+/**
+ * Formularios del panel Mi Cuenta — paridad visual con /afiliate
+ * Clases: register-form, afiliate-form-section, form-grid-2, afiliate-register__submit
+ */
+
+.user-panel-content .panel-form-wrap {
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 8px;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.user-panel-content .panel-form-wrap .register-form {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.user-panel-content .panel-form-wrap__intro {
+  text-align: center;
+  color: var(--color-text-medium);
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.user-panel-content .afiliate-register__plan-hint {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 auto 18px;
+  padding: 8px 16px;
+  background: rgba(185, 152, 75, 0.1);
+  border: 1px solid rgba(185, 152, 75, 0.22);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: var(--color-brand-gold-dark);
+  font-weight: 600;
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.user-panel-content .afiliate-register__plan-hint--cupon {
+  border-radius: 14px;
+}
+
+.user-panel-content .afiliate-register__plan-hint i {
+  color: var(--color-brand-gold);
+  margin-top: 0.15em;
+  flex-shrink: 0;
+}
+
+.user-panel-content .afiliate-register__plan-hint-text {
+  min-width: 0;
+}
+
+.user-panel-content #cdir-plan-hint-total {
+  font-weight: 700;
+}
+
+.user-panel-content .panel-form-wrap--centered {
+  text-align: center;
+}
+
+.user-panel-content .panel-form-wrap--centered .register-form {
+  text-align: left;
+}
+
+/* Secciones */
+.user-panel-content .afiliate-form-section,
+.modal-direccion .afiliate-form-section {
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  border-radius: 10px;
+  padding: 18px 18px 8px;
+  margin: 0 0 18px;
+  background: rgba(185, 152, 75, 0.03);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.user-panel-content .afiliate-form-section legend,
+.modal-direccion .afiliate-form-section legend {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-brand-gold-dark);
+  padding: 0 8px;
+}
+
+/* Grid y campos */
+.user-panel-content .register-form .form-grid-2,
+.modal-direccion .register-form .form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.user-panel-content .register-form .cdir-horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.user-panel-content .register-form .cdir-horarios-grid .form-group {
+  margin-bottom: 0;
+}
+
+.user-panel-content .register-form .cuenta-dir-horarios-form {
+  margin-top: 16px;
+  padding-top: 4px;
+}
+
+.user-panel-content .register-form .cuenta-dir-horarios-form__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.user-panel-content .register-form .cuenta-dir-horarios-form__inner .form-group {
+  margin-bottom: 0;
+}
+
+.user-panel-content .register-form .cuenta-dir-horarios-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.user-panel-content .register-form .cuenta-dir-horarios-form__actions .btn-mini {
+  min-width: 100px;
+  margin: 0;
+}
+
+.user-panel-content .register-form .cuenta-dir-horarios-form__actions .btn-mini.btn-secondary,
+.user-panel-content .register-form .cuenta-dir-horarios-add .btn-mini.btn-secondary {
+  padding: 5px 10px;
+  border-width: 1px;
+  font-weight: 600;
+}
+
+.user-panel-content .register-form .cuenta-dir-horarios-add {
+  margin-top: 16px;
+  padding-top: 4px;
+}
+
+.user-panel-content .register-form .cuenta-dir-horarios-add .btn-mini {
+  min-width: 140px;
+}
+
+.user-panel-content .register-form #cdir-seccion-horarios {
+  padding-bottom: 16px;
+}
+
+.user-panel-content .register-form #cdir-seccion-horarios .cuenta-dir-horarios-list {
+  margin-bottom: 0;
+}
+
+.user-panel-content .register-form #cdir-seccion-horarios .cuenta-dir-horarios-list:has(.cuenta-dir-hor-row) {
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--cuenta-list-line-soft, rgba(185, 152, 75, 0.28));
+}
+
+.user-panel-content .register-form #cdir-seccion-horarios .cuenta-dir-hor-row {
+  padding: 10px 0;
+}
+
+.user-panel-content .register-form #cdir-seccion-horarios .cuenta-dir-hor-row:last-child {
+  border-bottom: none;
+}
+
+.user-panel-content .register-form #cdir-seccion-horarios .cuenta-dir-horarios-list .form-hint {
+  margin: 0 0 12px;
+}
+
+.user-panel-content .register-form #cdir-seccion-galeria {
+  padding-bottom: 16px;
+}
+
+.user-panel-content .register-form #cdir-seccion-galeria #cdir-galeria-hint {
+  margin: 0 0 10px;
+}
+
+.user-panel-content .register-form #cdir-seccion-galeria .cuenta-dir-galeria-grid:not(:empty) {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cuenta-list-line-soft, rgba(185, 152, 75, 0.28));
+}
+
+.user-panel-content .register-form .cuenta-dir-galeria-pending:not([hidden]) {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--cuenta-list-line-soft, rgba(185, 152, 75, 0.28));
+}
+
+.user-panel-content .register-form .cuenta-dir-gal-item--pending {
+  position: relative;
+  border-radius: 8px;
+  outline: 2px dashed var(--color-brand-gold, #B9984B);
+  outline-offset: -2px;
+  overflow: hidden;
+}
+
+.user-panel-content .register-form .cuenta-dir-gal-pending-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3px 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: rgba(148, 122, 60, 0.88);
+}
+
+.user-panel-content .register-form .cuenta-dir-galeria-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin-top: 4px;
+}
+
+.user-panel-content .register-form .cuenta-dir-galeria-upload__file {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.user-panel-content .register-form .cuenta-dir-galeria-upload .btn-mini {
+  flex: 0 0 auto;
+  min-width: 120px;
+  margin: 0;
+  align-self: flex-end;
+}
+
+.user-panel-content .register-form #cdir-horarios-form[hidden],
+.user-panel-content .register-form #cdir-hor-add-wrap[hidden],
+.user-panel-content .register-form #cdir-hor-cancelar[hidden],
+.user-panel-content .register-form #cdir-galeria-pending[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 769px) {
+  .user-panel-content .register-form .cuenta-dir-horarios-form__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 0.9fr) auto;
+    gap: 12px 16px;
+    align-items: end;
+  }
+
+  .user-panel-content .register-form .cuenta-dir-horarios-form__actions {
+    justify-content: flex-end;
+    padding-bottom: 1px;
+  }
+}
+
+.user-panel-content .register-form .form-group.span-full,
+.modal-direccion .register-form .form-group.span-full {
+  grid-column: 1 / -1;
+}
+
+.user-panel-content .register-form label,
+.modal-direccion .register-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--color-text-dark);
+}
+
+.user-panel-content .register-form label i,
+.modal-direccion .register-form label i {
+  color: var(--color-brand-gold);
+  margin-right: 4px;
+  width: 1em;
+  text-align: center;
+}
+
+.user-panel-content .register-form input:not([type="checkbox"]):not([type="hidden"]):not([type="radio"]),
+.user-panel-content .register-form select,
+.user-panel-content .register-form textarea,
+.modal-direccion .register-form input:not([type="checkbox"]):not([type="hidden"]),
+.modal-direccion .register-form select,
+.modal-direccion .register-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-input-border, #ddd);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.user-panel-content .register-form input:not([type="checkbox"]):not([type="hidden"]):not([type="radio"]):focus,
+.user-panel-content .register-form select:focus,
+.user-panel-content .register-form textarea:focus,
+.modal-direccion .register-form input:not([type="checkbox"]):not([type="hidden"]):focus,
+.modal-direccion .register-form select:focus,
+.modal-direccion .register-form textarea:focus {
+  outline: none;
+  border-color: var(--color-brand-gold);
+  box-shadow: 0 0 0 3px rgba(185, 152, 75, 0.2);
+}
+
+.user-panel-content .register-form input:disabled,
+.user-panel-content .register-form select:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.user-panel-content .register-form input[type="file"] {
+  padding: 8px;
+  font-size: 0.88rem;
+}
+
+.user-panel-content .register-form .form-group {
+  margin-bottom: 0;
+}
+
+.user-panel-content #form-publicar-sorteo .sorteo-premios-list {
+  margin-bottom: 14px;
+}
+
+.user-panel-content #form-publicar-sorteo #sorteo-add-premio {
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+.user-panel-content .register-form .form-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+  margin-top: 4px;
+}
+
+.user-panel-content .register-form .form-group--checkbox,
+.user-panel-content .register-form .cuenta-dir-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+}
+
+.user-panel-content .register-form .form-group--checkbox input[type="checkbox"],
+.user-panel-content .register-form .cuenta-dir-check input[type="checkbox"] {
+  width: auto;
+  margin-top: 3px;
+  accent-color: var(--color-brand-gold);
+}
+
+.user-panel-content .register-form .form-group--checkbox .checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Botones submit */
+.user-panel-content .afiliate-register__submit,
+.modal-direccion .afiliate-register__submit {
+  margin-top: 20px;
+  width: 100%;
+  font-size: 1rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-brand-gold);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s ease;
+}
+
+.user-panel-content .afiliate-register__submit:hover,
+.modal-direccion .afiliate-register__submit:hover {
+  background: var(--color-brand-gold-dark);
+}
+
+.user-panel-content .afiliate-register__submit--danger {
+  background: #dc2626;
+}
+
+.user-panel-content .afiliate-register__submit--danger:hover {
+  background: #b91c1c;
+}
+
+.user-panel-content .afiliate-register__submit--inline {
+  width: auto;
+  margin-top: 0;
+}
+
+/* Acciones del formulario (guardar + volver en la misma fila) */
+.user-panel-content .register-form .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.user-panel-content .register-form .form-actions :is(.btn, .afiliate-register__submit) {
+  margin-top: 0;
+  width: auto;
+}
+
+/* Mapas dentro de formularios cuenta */
+.user-panel-content .register-form .cuenta-dir-map-wrap,
+.user-panel-content .register-form .evt-map-wrap,
+.user-panel-content .register-form .dir-map-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-light, #e8e8e8);
+}
+
+.user-panel-content .register-form .cuenta-dir-map,
+.user-panel-content .register-form .evt-map,
+.user-panel-content .register-form .dir-map-canvas {
+  height: 280px;
+  width: 100%;
+}
+
+/* Modal dirección: acciones */
+.modal-direccion .register-form .dir-form-actions {
+  margin-top: 8px;
+}
+
+.modal-direccion .register-form .dir-form-actions__buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.modal-direccion .register-form .dir-form-actions__buttons .btn.secondary {
+  flex: 1;
+  min-width: 120px;
+}
+
+.modal-direccion .register-form .dir-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.modal-direccion .register-form .dir-check-label input {
+  width: auto;
+  accent-color: var(--color-brand-gold);
+}
+
+/* Monedero: recarga */
+.user-panel-content .cred-recarga-block .register-form {
+  margin-top: 12px;
+}
+
+.user-panel-content .cred-recarga-block .register-form .form-group + .form-group {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .user-panel-content .panel-form-wrap {
+    padding: 18px 14px 6px;
+  }
+
+  .user-panel-content .register-form .form-grid-2,
+  .modal-direccion .register-form .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .user-panel-content .register-form .cuenta-dir-horarios-form__actions {
+    width: 100%;
+  }
+
+  .user-panel-content .register-form .cuenta-dir-galeria-upload {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .user-panel-content .register-form .cuenta-dir-galeria-upload .btn-mini {
+    width: 100%;
+  }
+}
+
+.user-panel-content .panel-form-wrap--centered .afiliate-register__plan-hint {
+  display: inline-flex;
+}
+
+/* =========================================
+   Listados — líneas y bordes dorados
+   ========================================= */
+.user-panel-content {
+  --cuenta-list-line: rgba(185, 152, 75, 0.42);
+  --cuenta-list-line-soft: rgba(185, 152, 75, 0.28);
+  --cuenta-list-border: rgba(185, 152, 75, 0.38);
+  --cuenta-list-bg-soft: rgba(185, 152, 75, 0.06);
+}
+
+/* Tablas (celebraciones, regalos, invitados) */
+.user-panel-content .panel-table th {
+  background: var(--cuenta-list-bg-soft);
+  border-bottom: 1px solid var(--cuenta-list-line);
+  color: var(--color-brand-gold-dark, #947A3C);
+}
+
+.user-panel-content .panel-table td {
+  border-bottom: 1px solid var(--cuenta-list-line-soft);
+}
+
+.user-panel-content .panel-table tbody tr:last-child td {
+  border-bottom-color: var(--cuenta-list-line);
+}
+
+/* Pedidos */
+.user-panel-content .order-card {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .order-card:hover {
+  border-color: var(--color-brand-gold, #B9984B);
+}
+
+.user-panel-content .order-card__top,
+.user-panel-content .order-card__head {
+  border-bottom-color: var(--cuenta-list-line-soft);
+  background: var(--cuenta-list-bg-soft);
+}
+
+/* Sorteos, empleos, eventos locales (tarjetas compartidas) */
+.user-panel-content .sorteo-part-card {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .sorteo-part-card:hover {
+  border-color: var(--color-brand-gold, #B9984B);
+}
+
+.user-panel-content .sorteo-part-card__head {
+  border-bottom: 1px solid var(--cuenta-list-line-soft);
+  background: var(--cuenta-list-bg-soft);
+}
+
+.user-panel-content .sorteo-part-card__actions {
+  border-top: 1px solid var(--cuenta-list-line-soft);
+  background: var(--cuenta-list-bg-soft);
+}
+
+.user-panel-content .sorteo-ticket-chip {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .sorteo-ticket-chip__photo {
+  border-color: var(--cuenta-list-line-soft);
+}
+
+/* Mi directorio */
+.user-panel-content .cuenta-dir-row {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .cuenta-dir-row:hover {
+  border-color: var(--color-brand-gold, #B9984B);
+  box-shadow: 0 4px 14px rgba(185, 152, 75, 0.12);
+}
+
+.user-panel-content .cuenta-dir-hor-row {
+  border-bottom-color: var(--cuenta-list-line-soft);
+}
+
+.user-panel-content .cuenta-dir-hor-row:last-child {
+  border-bottom-color: var(--cuenta-list-line);
+}
+
+/* Dashboard — afiliados vistos */
+.user-panel-content .dash-visita-item {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .dash-visita-item:hover {
+  border-color: var(--color-brand-gold, #B9984B);
+  box-shadow: 0 2px 8px rgba(185, 152, 75, 0.14);
+}
+
+.user-panel-content .dash-visita-item__img {
+  border-color: var(--cuenta-list-line-soft);
+}
+
+/* Comentarios */
+.user-panel-content .comentario-card {
+  border-color: var(--cuenta-list-border);
+}
+
+/* Favoritos y me encantan */
+.user-panel-content .favorito-card,
+.user-panel-content .me-encantan-card {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .favorito-card:hover,
+.user-panel-content .me-encantan-card:hover {
+  border-color: var(--color-brand-gold, #B9984B);
+}
+
+/* Monedero */
+.user-panel-content .cred-mov-item {
+  border-color: var(--cuenta-list-border);
+}
+
+/* Devoluciones */
+.user-panel-content .dev-item,
+.user-panel-content .dev-pedido-block {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .dev-solicitud-form {
+  border-top-color: var(--cuenta-list-line);
+}
+
+/* Direcciones */
+.user-panel-content .dir-card {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .panel-section--direcciones .dir-card--panel:hover {
+  border-color: var(--color-brand-gold, #B9984B);
+}
+
+/* Celebraciones — grid y pestañas */
+.user-panel-content .events-grid .event-card {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .events-grid .event-card:hover {
+  border-color: var(--color-brand-gold, #B9984B);
+}
+
+.user-panel-content .guest-item {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .guest-item:hover {
+  border-color: var(--color-brand-gold, #B9984B);
+}
+
+.user-panel-content .event-tabs {
+  border-bottom-color: var(--cuenta-list-line);
+}
+
+.user-panel-content .event-tabs .tab-btn {
+  border-bottom-color: transparent;
+}
+
+.user-panel-content .event-tabs .tab-btn.active {
+  border-bottom-color: var(--color-brand-gold, #B9984B);
+  color: var(--color-brand-gold-dark, #947A3C);
+}
+
+.user-panel-content .gestion-card {
+  border: 1px solid var(--cuenta-list-border);
+}
+
+.user-panel-content .search-product-box {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .search-divider {
+  background: var(--cuenta-list-line-soft);
+}
+
+/* Legacy sorteos */
+.user-panel-content .sorteo-panel-card {
+  border-color: var(--cuenta-list-border);
+}
+
+.user-panel-content .sorteo-card-header {
+  border-bottom-color: var(--cuenta-list-line-soft);
+  background: var(--cuenta-list-bg-soft);
+}
+
+/* Editar guía — galería de videos */
+.user-panel-content .cuenta-guia-video-add {
+  margin-bottom: 20px;
+}
+
+.user-panel-content .cuenta-guia-videos-list {
+  margin-top: 4px;
+}
+
+/* Foto de perfil en Mi Cuenta: cuadrada, completa, ancho 100%, fondo blanco si hay transparencia */
+#cuenta-foto-perfil-section .admin-media-tile {
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+#cuenta-foto-perfil-section .admin-media-tile.has-image {
+  background: #fff;
+  border-style: solid;
+}
+
+#cuenta-foto-perfil-section .admin-media-tile__img {
+  inset: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  transform: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border-radius: 0 !important;
+  background: #fff;
+}
+
+#cuenta-foto-perfil-section .section-description.panel-form-wrap__intro {
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.user-panel-content .cuenta-btn-generar-clave {
+  width: 100%;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-panel-content .cuenta-pass-generada-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--color-text-medium, #6b7280);
+  line-height: 1.35;
+}
+
+
+

@@ -1,0 +1,2 @@
+-- Columna clave API de Google Maps en configuracion (aplicar vía apply_configuracion_google_maps.php)
+-- google_maps_api_key VARCHAR(255) NULL

@@ -1,0 +1,40 @@
+-- 30 rubros principales del directorio comercial (Chincha)
+-- Aplicar con: php core/migrations/apply_directorio_rubros_principales.php
+
+INSERT INTO `directorio_rubro` (`nombre`, `slug`, `icono`, `orden`, `estado`, `mostrar_portada`) VALUES
+('Restaurantes', 'restaurantes', 'fa-utensils', 1, 'activo', 1),
+('Pollerías y chifas', 'pollerias-chifas', 'fa-drumstick-bite', 2, 'activo', 1),
+('Cafeterías', 'cafeterias', 'fa-mug-hot', 3, 'activo', 1),
+('Pizzerías', 'pizzerias', 'fa-pizza-slice', 4, 'activo', 0),
+('Panaderías y pastelerías', 'panaderias-pastelerias', 'fa-bread-slice', 5, 'activo', 1),
+('Bodegas y minimarkets', 'bodegas-minimarkets', 'fa-store', 6, 'activo', 1),
+('Supermercados', 'supermercados', 'fa-basket-shopping', 7, 'activo', 1),
+('Ferreterías', 'ferreterias', 'fa-screwdriver-wrench', 8, 'activo', 1),
+('Farmacias', 'farmacias', 'fa-pills', 9, 'activo', 1),
+('Clínicas y consultorios', 'clinicas-consultorios', 'fa-stethoscope', 10, 'activo', 1),
+('Laboratorios clínicos', 'laboratorios-clinicos', 'fa-flask', 11, 'activo', 0),
+('Odontología', 'odontologia', 'fa-tooth', 12, 'activo', 0),
+('Ópticas', 'opticas', 'fa-glasses', 13, 'activo', 0),
+('Veterinarias', 'veterinarias', 'fa-paw', 14, 'activo', 0),
+('Hoteles y hostales', 'hoteles-hostales', 'fa-hotel', 15, 'activo', 1),
+('Hospedajes', 'hospedajes', 'fa-bed', 16, 'activo', 0),
+('Barberías y peluquerías', 'barberias-peluquerias', 'fa-scissors', 17, 'activo', 1),
+('Spa y belleza', 'spa-belleza', 'fa-spa', 18, 'activo', 0),
+('Gimnasios', 'gimnasios', 'fa-dumbbell', 19, 'activo', 1),
+('Talleres mecánicos', 'talleres-mecanicos', 'fa-wrench', 20, 'activo', 1),
+('Lavanderías', 'lavanderias', 'fa-soap', 21, 'activo', 0),
+('Transporte y taxis', 'transporte-taxis', 'fa-taxi', 22, 'activo', 1),
+('Gasolineras', 'gasolineras', 'fa-gas-pump', 23, 'activo', 0),
+('Inmobiliarias', 'inmobiliarias', 'fa-building', 24, 'activo', 0),
+('Colegios e institutos', 'colegios-institutos', 'fa-school', 25, 'activo', 1),
+('Abogados y notarías', 'abogados-notarias', 'fa-scale-balanced', 26, 'activo', 0),
+('Contabilidad y asesoría', 'contabilidad-asesoria', 'fa-calculator', 27, 'activo', 0),
+('Tecnología y celulares', 'tecnologia-celulares', 'fa-mobile-screen', 28, 'activo', 1),
+('Mueblerías', 'mueblerias', 'fa-couch', 29, 'activo', 0),
+('Ropa y calzado', 'ropa-calzado', 'fa-shirt', 30, 'activo', 1)
+ON DUPLICATE KEY UPDATE
+  `nombre` = VALUES(`nombre`),
+  `icono` = VALUES(`icono`),
+  `orden` = VALUES(`orden`),
+  `estado` = VALUES(`estado`),
+  `mostrar_portada` = VALUES(`mostrar_portada`);

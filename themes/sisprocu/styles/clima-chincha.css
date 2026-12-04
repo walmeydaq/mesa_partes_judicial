@@ -1,0 +1,272 @@
+/* Página /clima-chincha-alta — detalle del tiempo */
+
+body.page-clima > header.site-header.site-header--sin-menu {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.clima-page {
+  padding: 24px 0 40px;
+  background: var(--color-background, #f8fafc);
+}
+
+.clima-page__panel {
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  border-radius: var(--radius-card, 16px);
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+}
+
+.clima-page__hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.clima-page__hero-flag {
+  flex-shrink: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.clima-page__hero-text h1 {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  color: var(--color-text-heading);
+  line-height: 1.25;
+}
+
+.clima-page__subtitle {
+  margin: 0;
+  color: var(--color-text-medium, #64748b);
+  font-size: 0.92rem;
+}
+
+.clima-page__empty {
+  padding: 12px 0;
+  color: var(--color-text-medium, #64748b);
+}
+
+.clima-page__now {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(112, 26, 63, 0.08) 0%, rgba(112, 26, 63, 0.04) 100%);
+  border: 1px solid rgba(112, 26, 63, 0.12);
+  margin-bottom: 24px;
+}
+
+.clima-page__now-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.clima-page__now-icon {
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  color: var(--color-portada-red, #701A3F);
+}
+
+.clima-page__now-temp {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--color-text-heading);
+  line-height: 1;
+}
+
+.clima-page__now-desc {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  color: var(--color-text-dark, #334155);
+}
+
+.clima-page__updated {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-medium, #64748b);
+}
+
+.clima-page__stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.clima-page__stats li {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.clima-page__stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-medium, #64748b);
+  margin-bottom: 4px;
+}
+
+.clima-page__stats strong {
+  font-size: 0.95rem;
+  color: var(--color-text-heading);
+}
+
+.clima-page__section {
+  margin-bottom: 24px;
+}
+
+.clima-page__section h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--color-text-heading);
+}
+
+.clima-page__hourly-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.clima-page__hourly {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  min-width: min-content;
+}
+
+.clima-page__hourly-item {
+  flex: 0 0 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: var(--color-background, #f8fafc);
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  text-align: center;
+}
+
+.clima-page__hourly-time {
+  font-size: 0.72rem;
+  color: var(--color-text-medium, #64748b);
+  white-space: nowrap;
+}
+
+.clima-page__hourly-item i {
+  font-size: 1.1rem;
+  color: var(--color-portada-red, #701A3F);
+}
+
+.clima-page__hourly-temp {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.clima-page__hourly-rain {
+  font-size: 0.68rem;
+  color: #2563eb;
+}
+
+.clima-page__daily {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clima-page__daily-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  background: var(--color-surface, #fff);
+}
+
+.clima-page__daily-date strong {
+  display: block;
+  text-transform: capitalize;
+  color: var(--color-text-heading);
+}
+
+.clima-page__daily-date span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-text-medium, #64748b);
+}
+
+.clima-page__daily-mid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--color-text-dark, #334155);
+}
+
+.clima-page__daily-mid i {
+  color: var(--color-portada-red, #701A3F);
+  width: 1.1rem;
+  text-align: center;
+}
+
+.clima-page__daily-temps {
+  display: flex;
+  gap: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.clima-page__daily-max {
+  color: var(--color-text-heading);
+}
+
+.clima-page__daily-min {
+  color: var(--color-text-medium, #64748b);
+  font-weight: 600;
+}
+
+.clima-page__daily-rain {
+  font-size: 0.82rem;
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+.clima-page__source {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-text-medium, #64748b);
+}
+
+@media (max-width: 768px) {
+  .clima-page__now {
+    grid-template-columns: 1fr;
+  }
+
+  .clima-page__daily-item {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .clima-page__daily-mid {
+    grid-column: 1 / -1;
+  }
+}

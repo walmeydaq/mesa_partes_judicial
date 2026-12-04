@@ -1,0 +1,15 @@
+/* Tokens específicos del módulo directorio / afiliados */
+:root {
+  --dir-hero-overlay: rgba(0, 0, 0, 0.32);
+  --dir-glass-border: rgba(255, 255, 255, 0.22);
+  --dir-glass-border-width: 10px;
+  --dir-rubro-glass-border-width: 7px;
+  --dir-chip-bg: var(--color-brand-gold);
+  --dir-chip-bg-hover: var(--color-brand-gold-dark);
+  --dir-chip-radius: 10px;
+  --dir-search-bg: #ffffff;
+  --dir-search-radius: 999px;
+  --dir-card-radius: 10px;
+  --dir-badge-gold: var(--color-brand-gold);
+  --dir-badge-verified-size: 42px;
+}

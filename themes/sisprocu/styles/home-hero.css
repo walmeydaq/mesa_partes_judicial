@@ -1,0 +1,493 @@
+/* Home hero – categorías izquierda + banners derecha (estilo Grogin) */
+
+.home-hero {
+  background: transparent;
+  padding: 16px 0 24px;
+  overflow: visible;
+}
+
+.home-hero__inner {
+  max-width: var(--container-max, 1320px);
+  margin: 0 auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  align-items: start;
+  overflow: visible;
+}
+
+.container {
+  max-width: var(--container-max, 1320px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Panel categorías */
+.hero-categories-panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-card, 12px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-height: auto;
+  overflow: visible;
+  height: auto;
+  align-self: start;
+  position: relative;
+  z-index: 20;
+}
+
+.hero-categories-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.hero-categories-panel__head i {
+  font-size: 1.1rem;
+}
+
+.hero-categories-panel__body {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.hero-categories-list {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  max-height: none;
+  padding: 0;
+  background: var(--color-primary-dark);
+}
+
+.hero-categories-loading,
+.hero-categories-empty {
+  padding: 20px 16px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+.hero-category-row {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hero-category-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  min-height: 46px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  border-left: 3px solid transparent;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-category-item:hover {
+  background: var(--color-portada-red, #701A3F);
+  color: #ffffff;
+  border-left-color: var(--color-portada-red, #701A3F);
+}
+
+.hero-category-item__thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.hero-category-item__name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.hero-category-item__chevron {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.75);
+  flex-shrink: 0;
+}
+
+.hero-category-item:hover .hero-category-item__chevron {
+  color: #ffffff;
+}
+
+.hero-categories-panel__all {
+  display: block;
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--color-primary-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.hero-categories-panel__all:hover {
+  background: var(--color-portada-red, #701A3F);
+  color: #ffffff;
+}
+
+/* Flyout subcategorías (escritorio) – pegado y alineado a la fila activa */
+.hero-category-flyout {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  min-width: 240px;
+  max-width: 300px;
+  margin: 0;
+  padding: 0;
+  background: var(--color-primary-submenu);
+  border: none;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 6px 0 20px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.hero-category-flyout > .hero-category-subitem:first-child {
+  border-top-right-radius: 10px;
+}
+
+.hero-category-flyout > .hero-category-subitem:last-child {
+  border-bottom-right-radius: 10px;
+}
+
+.hero-category-flyout > .hero-category-subitem:only-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.hero-category-flyout.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.hero-category-subitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  min-height: 46px;
+  box-sizing: border-box;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 3px solid transparent;
+}
+
+.hero-category-subitem__thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.hero-category-subitem__name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-category-subitem:hover,
+.hero-category-flyout > .hero-category-subitem:first-child:hover,
+.hero-category-flyout > .hero-category-subitem:last-child:hover,
+.hero-category-flyout > .hero-category-subitem:only-child:hover {
+  background: var(--color-portada-red, #701A3F);
+  color: #ffffff;
+  border-left-color: var(--color-portada-red, #701A3F);
+}
+
+.hero-category-row--has-sub.is-submenu-open > .hero-category-item,
+.hero-category-row--has-sub:hover > .hero-category-item {
+  background: var(--color-portada-red, #701A3F);
+  border-left-color: var(--color-portada-red, #701A3F);
+}
+
+.hero-category-row--has-sub.is-submenu-open > .hero-category-item .hero-category-item__thumb,
+.hero-category-row--has-sub:hover > .hero-category-item .hero-category-item__thumb,
+.hero-category-subitem:hover .hero-category-subitem__thumb {
+  background: transparent;
+}
+
+/* Submenú móvil (dentro de la fila) */
+.hero-category-submenu--mobile {
+  display: none;
+  width: 100%;
+  background: var(--color-primary-submenu);
+  border: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero-category-row--has-sub.is-submenu-open .hero-category-submenu--mobile {
+  display: block;
+}
+
+@media (min-width: 992px) {
+  .hero-category-submenu--mobile {
+    display: none !important;
+  }
+}
+
+/* Panel banners – altura fija original */
+.hero-banners-panel {
+  height: 420px;
+  min-height: 420px;
+  max-height: 420px;
+  align-self: start;
+}
+
+.banner.banner--hero {
+  width: 100%;
+  height: 420px;
+  min-height: 420px;
+  max-height: 420px;
+  overflow: hidden;
+  border-radius: var(--radius-card, 12px);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.banner.banner--hero .hero-carousel,
+.banner.banner--hero .carousel {
+  height: 100%;
+}
+
+.banner.banner--hero .carousel-item img {
+  border-radius: var(--radius-card, 12px);
+}
+
+.banner.banner--hero .carousel button {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-text-dark);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.banner.banner--hero .carousel button:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.carousel-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-dots .dot.active {
+  background: var(--color-primary);
+  transform: scale(1.15);
+}
+
+/* Celular: ocultar categorías y banner principal */
+@media (max-width: 1024px) {
+  .hero-categories-panel {
+    display: none !important;
+  }
+
+  .hero-banners-panel,
+  .banner.banner--hero {
+    display: none !important;
+  }
+
+  .home-hero {
+    display: none !important;
+  }
+
+  .home-hero__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Móvil: lista vertical sin scroll (hasta 20) */
+@media (max-width: 991px) {
+  .home-hero__inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .hero-categories-panel {
+    min-height: auto;
+    max-height: none;
+    height: auto;
+  }
+
+  .hero-categories-panel__head {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+
+  .hero-categories-list {
+    flex-direction: column;
+    overflow: visible;
+    max-height: none;
+    padding: 0;
+  }
+
+  .hero-category-row {
+    width: 100%;
+  }
+
+  .hero-category-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    text-align: left;
+  }
+
+  .hero-category-flyout {
+    display: none !important;
+  }
+
+  .hero-category-submenu--mobile .hero-category-subitem {
+    padding-left: 28px;
+    min-height: 42px;
+  }
+
+  .hero-category-submenu--mobile .hero-category-subitem {
+    padding-left: 20px;
+  }
+
+  .hero-category-item__name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.85rem;
+    line-height: 1.2;
+    text-align: left;
+    display: block;
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: unset;
+  }
+
+  .hero-category-item__chevron {
+    display: block;
+  }
+
+  .hero-categories-panel__all {
+    display: block;
+  }
+
+  .hero-banners-panel {
+    min-height: 0;
+    height: auto;
+  }
+
+  .banner.banner--hero {
+    height: auto;
+    flex: none;
+  }
+}
+
+/* Celular: el banner se ajusta al ancho sin recortar la imagen */
+@media (max-width: 1024px) {
+  .hero-banners-panel {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .banner.banner--hero {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .banner.banner--hero .hero-carousel,
+  .banner.banner--hero .carousel {
+    height: auto;
+  }
+
+  /* El item activo define la altura según la proporción real de la imagen */
+  .banner.banner--hero .carousel-item.active {
+    position: relative;
+  }
+
+  .banner.banner--hero .carousel-item img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 576px) {
+  .home-hero {
+    padding: 10px 0 16px;
+  }
+}

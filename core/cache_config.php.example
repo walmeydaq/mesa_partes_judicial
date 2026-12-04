@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Copie este archivo como core/cache_config.php y ajuste según cPanel / Banahosting.
+ *
+ * Ejemplo socket Unix:
+ * return ['host' => '/home/USUARIO/memcached.sock', 'port' => 0];
+ *
+ * Ejemplo TCP:
+ * return ['host' => '127.0.0.1', 'port' => 11211];
+ */
+return [
+    'host' => '127.0.0.1',
+    'port' => 11211,
+];

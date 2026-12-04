@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS `alerta_ciudadana` (
+  `id_alerta` int(11) NOT NULL AUTO_INCREMENT,
+  `id_usuario` bigint(20) UNSIGNED NOT NULL,
+  `tipo` enum('punto_infeccioso','bloqueo_vias','calle_sin_luz','huecos_pista') NOT NULL,
+  `descripcion` varchar(500) NOT NULL,
+  `latitud` decimal(10,7) NOT NULL,
+  `longitud` decimal(10,7) NOT NULL,
+  `direccion_referencia` varchar(255) DEFAULT NULL,
+  `url_imagen` varchar(255) NOT NULL,
+  `estado` enum('pendiente','publicado','rechazado','cerrado') NOT NULL DEFAULT 'pendiente',
+  `motivo_rechazo` varchar(255) DEFAULT NULL,
+  `fecha_registro` datetime NOT NULL DEFAULT current_timestamp(),
+  `fecha_publicacion` datetime DEFAULT NULL,
+  `fecha_vencimiento` datetime DEFAULT NULL,
+  `fecha_cierre` datetime DEFAULT NULL,
+  PRIMARY KEY (`id_alerta`),
+  KEY `idx_alerta_estado` (`estado`),
+  KEY `idx_alerta_tipo` (`tipo`),
+  KEY `idx_alerta_usuario` (`id_usuario`),
+  KEY `idx_alerta_publicacion` (`fecha_publicacion`),
+  CONSTRAINT `fk_alerta_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuario` (`id_usuario`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

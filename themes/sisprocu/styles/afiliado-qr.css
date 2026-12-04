@@ -1,0 +1,207 @@
+/* Modal QR ficha afiliado — público y cuenta */
+
+.afiliado-qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.afiliado-qr-modal[hidden] {
+  display: none !important;
+}
+
+.afiliado-qr-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 15, 0.55);
+}
+
+.afiliado-qr-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 420px);
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  padding: 22px 20px 18px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.afiliado-qr-modal__close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #666;
+}
+
+.afiliado-qr-modal__close:hover {
+  color: #111;
+}
+
+.afiliado-qr-modal__title {
+  margin: 0 28px 6px;
+  font-family: var(--font-heading, inherit);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text-heading, #1a1a1a);
+}
+
+.afiliado-qr-modal__lead {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--color-text-light, #666);
+}
+
+.afiliado-qr-modal__canvas-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  border-radius: 10px;
+  margin: 0 auto 12px;
+}
+
+.afiliado-qr-modal__canvas-wrap img,
+.afiliado-qr-modal__canvas-wrap canvas {
+  display: block;
+  width: 256px;
+  height: 256px;
+  max-width: 100%;
+}
+
+.afiliado-qr-modal__url {
+  margin: 0 0 16px;
+  font-size: 0.82rem;
+  word-break: break-all;
+  color: var(--color-text-medium, #444);
+}
+
+.afiliado-qr-modal__url a {
+  color: inherit;
+}
+
+.afiliado-qr-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.afiliado-qr-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  background: #fff;
+  color: var(--color-text-heading, #1a1a1a);
+  font-family: var(--font-body, inherit);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.afiliado-qr-modal__btn:hover {
+  border-color: var(--color-brand-gold, #b9984b);
+  color: var(--color-brand-gold, #b9984b);
+}
+
+.afiliado-qr-modal__btn--primary {
+  background: var(--color-brand-gold, #b9984b);
+  border-color: var(--color-brand-gold, #b9984b);
+  color: #fff;
+}
+
+.afiliado-qr-modal__btn--primary:hover {
+  background: var(--color-brand-gold-dark, #9a7d3a);
+  border-color: var(--color-brand-gold-dark, #9a7d3a);
+  color: #fff;
+}
+
+.afiliado-qr-modal__btn--wa {
+  background: #25d366;
+  border-color: #25d366;
+  color: #fff;
+}
+
+.afiliado-qr-modal__btn--wa:hover {
+  background: #128c7e;
+  border-color: #128c7e;
+  color: #fff;
+}
+
+.afiliado-qr-modal__hint {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+}
+
+.afiliado-qr-modal__hint.is-ok {
+  color: #2f7a3e;
+}
+
+.afiliado-qr-modal__hint.is-err {
+  color: #b20f0f;
+}
+
+.afiliado-qr-modal__error {
+  margin: 0;
+  color: #b20f0f;
+  font-size: 0.9rem;
+}
+
+.afiliado-qr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.afiliado-qr-modal-open {
+  overflow: hidden;
+}
+
+@media print {
+  body.afiliado-qr-modal-open > *:not(.afiliado-qr-modal) {
+    display: none !important;
+  }
+
+  body.afiliado-qr-modal-open .afiliado-qr-modal {
+    position: static;
+    inset: auto;
+    padding: 0;
+    display: block !important;
+    background: #fff;
+  }
+
+  body.afiliado-qr-modal-open .afiliado-qr-modal__backdrop,
+  body.afiliado-qr-modal-open .afiliado-qr-modal__close,
+  body.afiliado-qr-modal-open .afiliado-qr-modal__actions,
+  body.afiliado-qr-modal-open .afiliado-qr-modal__hint {
+    display: none !important;
+  }
+
+  body.afiliado-qr-modal-open .afiliado-qr-modal__dialog {
+    box-shadow: none;
+    border: none;
+    width: 100%;
+    max-width: none;
+    padding: 24px;
+  }
+}

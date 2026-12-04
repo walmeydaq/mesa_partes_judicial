@@ -1,0 +1,230 @@
+.cuenta-mp-section > .panel-section-toolbar {
+  align-items: center;
+}
+.cuenta-mp-section > .panel-section-toolbar .panel-section__title {
+  margin-bottom: 0;
+}
+.cuenta-mp-section > .panel-section-toolbar .btn {
+  flex-shrink: 0;
+  align-self: center;
+}
+.cuenta-mp-section .section-description a.cuenta-mp-terminos-link {
+  color: var(--color-brand-gold, #B9984B);
+  text-decoration: none;
+}
+.cuenta-mp-list { display:grid; gap:14px; }
+.cuenta-mp-list:has(> .section-empty-block) {
+  display: block;
+}
+.cuenta-mp-list .section-empty-block {
+  width: 100%;
+}
+.cuenta-mp-card { display:flex; gap:14px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:12px; }
+.cuenta-mp-card__img-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f1f5f9;
+  flex-shrink: 0;
+}
+.cuenta-mp-card__img {
+  position: absolute;
+  inset: auto;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  border-radius: 0;
+  background: #f1f5f9;
+}
+.cuenta-mp-card__img--empty {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 1.6rem;
+  border-radius: 0;
+  transform: none;
+  background: #f1f5f9;
+}
+.cuenta-mp-card__body { flex:1; min-width:0; }
+.cuenta-mp-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.cuenta-mp-card__body h4 { margin:0; font-size:1.05rem; flex:1; min-width:0; }
+.cuenta-mp-card__precio {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-brand-primary, #B20F0F);
+}
+.cuenta-mp-card__body p { margin:0 0 8px; color:#64748b; font-size:0.9rem; }
+.cuenta-mp-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cuenta-mp-card__actions { display:flex; gap:8px; flex-wrap:wrap; flex-shrink:0; }
+.cuenta-mp-card__actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cuenta-mp-badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:700; margin:0; }
+.cuenta-mp-badge--ok { background:#dcfce7; color:#166534; }
+.cuenta-mp-badge--off { background:#f1f5f9; color:#475569; }
+.cuenta-mp-badge--bad { background:#fee2e2; color:#991b1b; }
+.cuenta-mp-form-wrap { margin-top:24px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:18px 20px; }
+.cuenta-mp-form-wrap h3 { margin:0 0 14px; }
+.cuenta-mp-gallery { display: flex; flex-direction: column; gap: 12px; }
+.cuenta-mp-gallery__main {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+.cuenta-mp-gallery__preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.cuenta-mp-gallery__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  background: #fff;
+}
+.cuenta-mp-gallery__empty {
+  margin: 0;
+  padding: 24px 16px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 0.92rem;
+  text-align: center;
+}
+.cuenta-mp-gallery__loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.cuenta-mp-gallery__loading[hidden] { display: none; }
+.cuenta-mp-gallery__loading i { font-size: 1.6rem; color: var(--color-brand-gold, #B9984B); }
+.cuenta-mp-gallery .admin-galeria__thumb {
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+}
+.cuenta-mp-gallery .admin-galeria__thumb.is-active {
+  box-shadow: 0 0 0 2px var(--color-brand-gold, #B9984B);
+}
+.cuenta-mp-gallery .admin-galeria__add {
+  width: 80px;
+  height: 80px;
+}
+body.cuenta-mp-lightbox-open { overflow: hidden; }
+.cuenta-mp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.cuenta-mp-lightbox[hidden] { display: none !important; }
+.cuenta-mp-lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 15, 0.82);
+  cursor: pointer;
+}
+.cuenta-mp-lightbox__box {
+  position: relative;
+  z-index: 1;
+  width: 90vw;
+  height: 90vh;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cuenta-mp-lightbox__box img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  display: block;
+}
+.cuenta-mp-lightbox__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.7);
+  color: #fff;
+  cursor: pointer;
+}
+
+.cuenta-mp-imgs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.cuenta-mp-img-item { position:relative; width:100px; text-align:center; }
+.cuenta-mp-img-item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  display: block;
+  margin-bottom: 6px;
+}
+@media (max-width:560px) {
+  .cuenta-mp-card { flex-direction:column; }
+  .cuenta-mp-card__img-wrap { width:100%; height:160px; }
+}

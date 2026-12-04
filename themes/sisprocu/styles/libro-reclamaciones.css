@@ -1,0 +1,323 @@
+/* Libro de reclamaciones — estilo alineado a contacto/trabaja */
+
+.libro-page-panel {
+  text-align: left;
+}
+
+.libro-proveedor-card {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(185, 152, 75, 0.22);
+  border-radius: 10px;
+  background: rgba(185, 152, 75, 0.05);
+}
+
+.libro-proveedor-card__title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.libro-proveedor-card__title i {
+  color: var(--color-brand-gold, #B9984B);
+}
+
+.libro-proveedor-card p {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  color: var(--color-text-dark);
+  line-height: 1.45;
+}
+
+.libro-proveedor-card__hint {
+  margin-top: 8px !important;
+  color: var(--color-text-medium, #6b7280) !important;
+  font-size: 0.85rem !important;
+}
+
+.libro-form {
+  text-align: left;
+}
+
+.libro-fieldset {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(185, 152, 75, 0.22);
+  border-radius: 10px;
+  background: rgba(185, 152, 75, 0.05);
+}
+
+.libro-fieldset legend {
+  font-weight: 700;
+  color: var(--color-text-dark);
+  padding: 0 6px;
+}
+
+.libro-tipo-row {
+  display: grid;
+  gap: 10px;
+}
+
+.libro-tipo-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--color-text-dark);
+}
+
+.libro-tipo-option:has(input:checked) {
+  border-color: var(--color-brand-gold, #B9984B);
+  background: rgba(185, 152, 75, 0.1);
+}
+
+.libro-section-title {
+  margin: 0.5rem 0 12px;
+  font-size: 1.1rem;
+  color: var(--color-text-dark);
+}
+
+.libro-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  margin-bottom: 1.25rem;
+}
+
+.libro-form .form-group {
+  margin: 0 0 1rem;
+}
+
+.libro-form .form-group.span-2 {
+  grid-column: 1 / -1;
+}
+
+.libro-form label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.libro-form input[type="text"],
+.libro-form input[type="email"],
+.libro-form input[type="tel"],
+.libro-form select,
+.libro-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--color-input-border, #d9dbbc);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+  color: var(--color-text-dark);
+}
+
+.libro-form input:focus,
+.libro-form select:focus,
+.libro-form textarea:focus {
+  border-color: var(--color-brand-gold, #B9984B);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(185, 152, 75, 0.15);
+}
+
+.libro-doc-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+  gap: 14px 16px;
+  align-items: end;
+}
+
+.libro-doc-row__tipo,
+.libro-doc-row__nro {
+  min-width: 0;
+}
+
+.libro-doc-row__tipo label,
+.libro-doc-row__nro label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.libro-doc-nro-group,
+.libro-nombre-group {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.libro-doc-nro-group input {
+  flex: 0 0 8.5rem;
+  width: 8.5rem;
+  max-width: 8.5rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.libro-doc-nro-group:has(.libro-btn-consultar-dni.is-hidden) input {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+}
+
+.libro-nombre-group input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
+
+.libro-btn-consultar-dni {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  width: auto;
+  max-width: none;
+  padding: 0 12px;
+  white-space: nowrap;
+  border-radius: 10px;
+  border: 1px solid var(--color-brand-gold, #B9984B);
+  box-sizing: border-box;
+  background: var(--color-brand-gold, #B9984B);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.libro-btn-consultar-dni:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.libro-btn-consultar-dni:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.libro-btn-consultar-dni.is-hidden {
+  display: none;
+}
+
+.libro-nombre-check {
+  flex-shrink: 0;
+  width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #22c55e;
+  border: 1px solid #16a34a;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.libro-nombre-check.is-visible {
+  display: inline-flex;
+}
+
+.libro-form input.libro-field-reniec[readonly] {
+  background: #f3f4f6;
+  color: #111;
+  cursor: default;
+}
+
+.libro-form .captcha-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.libro-form .captcha-box img {
+  border-radius: 8px;
+  border: 1px solid var(--color-input-border, #d9dbbc);
+}
+
+.libro-form .btn-block {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.libro-legal-note {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-medium, #6b7280);
+  line-height: 1.5;
+}
+
+#libro-form-status.alert {
+  margin-bottom: 1rem;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+#libro-form-status.alert.ok {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid #10b981;
+  color: #065f46;
+}
+
+#libro-form-status.alert.err {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  color: #991b1b;
+}
+
+.libro-success {
+  margin-bottom: 1.25rem;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid #10b981;
+  color: #065f46;
+}
+
+.libro-success strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.libro-success a {
+  color: #047857;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .libro-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .libro-doc-row {
+    grid-template-columns: 1fr;
+  }
+
+  .libro-doc-nro-group input {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+  }
+}

@@ -1,0 +1,3 @@
+-- Columnas Facturador PRO en configuracion (aplicar vía apply_configuracion_facturadorpro.php)
+-- facturadorpro_api_url VARCHAR(255) NULL
+-- facturadorpro_api_token VARCHAR(255) NULL

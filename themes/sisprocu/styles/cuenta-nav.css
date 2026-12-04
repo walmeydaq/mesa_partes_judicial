@@ -1,0 +1,183 @@
+/**
+ * Menú lateral /cuenta — prioridad sobre estilos globales de enlaces y nav.
+ * Se carga al final vía $pageStyles en cuenta.php.
+ */
+
+aside.user-panel-sidebar nav.user-panel-menu a.menu-item,
+aside.user-panel-sidebar nav.user-panel-menu button.menu-item {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: left;
+  text-transform: none;
+  text-decoration: none !important;
+  color: var(--color-text-dark) !important;
+  line-height: 1.25;
+  transform: none;
+  box-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu a.menu-item:link,
+aside.user-panel-sidebar nav.user-panel-menu a.menu-item:visited,
+aside.user-panel-sidebar nav.user-panel-menu a.menu-item:hover,
+aside.user-panel-sidebar nav.user-panel-menu a.menu-item:active,
+aside.user-panel-sidebar nav.user-panel-menu a.menu-item:focus-visible {
+  text-decoration: none !important;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu a.menu-item:hover,
+aside.user-panel-sidebar nav.user-panel-menu a.menu-item:focus-visible,
+aside.user-panel-sidebar nav.user-panel-menu button.menu-item:hover,
+aside.user-panel-sidebar nav.user-panel-menu button.menu-item:focus-visible {
+  transform: none;
+  background-color: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary) !important;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item__text {
+  flex: 1;
+  min-width: 0;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu a.menu-item::after {
+  content: none;
+  display: none;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item:hover .menu-item__icon,
+aside.user-panel-sidebar nav.user-panel-menu .menu-item:focus-visible .menu-item__icon {
+  background: color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.active {
+  background-color: var(--color-primary);
+  color: var(--color-surface) !important;
+  font-weight: 600;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.active:hover {
+  background-color: var(--color-primary);
+  color: var(--color-surface) !important;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.active .menu-item__icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--color-surface);
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.danger {
+  color: var(--color-text-dark) !important;
+  background: transparent;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.danger:hover,
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.danger:focus-visible {
+  background-color: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary) !important;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.danger .menu-item__icon {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.danger:hover .menu-item__icon {
+  background: color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.danger.active {
+  background-color: var(--color-primary);
+  color: var(--color-surface) !important;
+}
+
+aside.user-panel-sidebar nav.user-panel-menu .menu-item.danger.active .menu-item__icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--color-surface);
+}
+
+/* Escritorio: sidebar llena la columna; scroll interno solo en el menú */
+@media (min-width: 1025px) {
+  aside.user-panel-sidebar .user-panel-profile {
+    flex-shrink: 0;
+    padding: 18px 16px 14px;
+    gap: 14px;
+  }
+
+  aside.user-panel-sidebar > nav.user-panel-nav.user-panel-menu {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 10px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-primary) 35%, transparent) transparent;
+  }
+
+  aside.user-panel-sidebar > nav.user-panel-nav.user-panel-menu::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  aside.user-panel-sidebar > nav.user-panel-nav.user-panel-menu::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+    border-radius: 999px;
+  }
+
+  aside.user-panel-sidebar nav.user-panel-menu > .user-panel-nav-group--modules {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: visible;
+  }
+
+  aside.user-panel-sidebar nav.user-panel-menu > .user-panel-nav-group--perfil,
+  aside.user-panel-sidebar nav.user-panel-menu > .user-panel-nav-group--footer {
+    flex-shrink: 0;
+  }
+
+  aside.user-panel-sidebar nav.user-panel-menu > .user-panel-nav-group + .user-panel-nav-group {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  aside.user-panel-sidebar nav.user-panel-menu > .user-panel-nav-group--footer {
+    padding-bottom: 4px;
+  }
+
+  aside.user-panel-sidebar nav.user-panel-menu .user-panel-nav-label {
+    margin-bottom: 6px;
+  }
+}

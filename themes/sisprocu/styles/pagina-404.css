@@ -1,0 +1,144 @@
+/* Aterrizaje 404 — enlace inexistente + promo Comunidad */
+
+.pagina-404 {
+  padding-bottom: 48px;
+}
+
+.pagina-404-panel {
+  text-align: left;
+}
+
+.pagina-404-hero {
+  margin: 0 0 24px;
+  padding: clamp(22px, 3.5vw, 32px);
+  border-radius: 16px;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  box-shadow: var(--shadow-card, 0 4px 16px rgba(0, 0, 0, 0.06));
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.pagina-404-hero__code {
+  margin: 0 0 8px;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-brand-gold, #B9984B);
+}
+
+.pagina-404-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--color-text-dark, #1f2937);
+}
+
+.pagina-404-hero__path {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--color-text-medium, #4b5563);
+  word-break: break-all;
+}
+
+.pagina-404-hero__path span {
+  display: inline-block;
+  margin-right: 4px;
+  color: var(--color-text-light, #6b7280);
+}
+
+.pagina-404-hero__path code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--color-bg-soft, #f3f4f6);
+  color: var(--color-text-dark, #1f2937);
+}
+
+.pagina-404-hero__detalle {
+  margin: 0 auto 20px;
+  max-width: 40rem;
+  color: var(--color-text-medium, #4b5563);
+  line-height: 1.65;
+  font-size: 1rem;
+}
+
+.pagina-404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.pagina-404-actions .btn,
+.pagina-404-actions .comu-landing-btn,
+.pagina-404-btn-dark {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.pagina-404-btn-dark {
+  background: transparent;
+  color: var(--color-brand-gold-dark, #947A3C);
+  border-color: var(--color-brand-gold, #B9984B);
+}
+
+.pagina-404-btn-dark:hover {
+  background: rgba(185, 152, 75, 0.1);
+  color: var(--color-brand-gold-dark, #947A3C);
+}
+
+.pagina-404-comu {
+  margin-bottom: 0;
+}
+
+.pagina-404-beneficios {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+
+.pagina-404-beneficios li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.45;
+  font-size: 0.95rem;
+}
+
+.pagina-404-beneficios i {
+  margin-top: 3px;
+  color: #fff;
+  opacity: 0.95;
+}
+
+@media (max-width: 640px) {
+  .pagina-404-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagina-404-actions .btn,
+  .pagina-404-actions .comu-landing-btn {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pagina-404-comu .comu-landing-cta,
+  .pagina-404-comu .comu-landing-btn {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

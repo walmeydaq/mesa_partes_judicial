@@ -1,0 +1,156 @@
+/* Selector de documento — mismo diseño que /trabaja_con_nosotros (.trabaja-file) */
+
+.trabaja-file-field-label,
+.doc-file-field-label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.trabaja-file,
+.doc-file {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--color-input-border, #d9dbbc);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* Oculto + anula width:100% de .register-form input (causa scroll horizontal en cuenta) */
+.user-panel-content .register-form .trabaja-file input.trabaja-file__input[type="file"],
+.user-panel-content .register-form .doc-file input.doc-file__input[type="file"],
+.register-form .trabaja-file input.trabaja-file__input[type="file"],
+.register-form .doc-file input.doc-file__input[type="file"],
+.trabaja-file__input,
+.doc-file__input {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 1px !important;
+  max-width: 1px !important;
+  height: 1px !important;
+  max-height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Especificidad alta: gana a .register-form label / .user-panel-content .register-form label */
+.user-panel-content .register-form label.trabaja-file__trigger,
+.user-panel-content .register-form label.doc-file__trigger,
+.register-form label.trabaja-file__trigger,
+.register-form label.doc-file__trigger,
+.trabaja-form label.trabaja-file__trigger,
+label.trabaja-file__trigger,
+label.doc-file__trigger {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  width: auto !important;
+  max-width: none;
+  margin: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 10px 16px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: var(--color-brand-gold, #B9984B) !important;
+  color: #fff !important;
+  font: inherit;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(185, 152, 75, 0.28);
+  transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  box-sizing: border-box;
+}
+
+.user-panel-content .register-form label.trabaja-file__trigger:hover,
+.user-panel-content .register-form label.doc-file__trigger:hover,
+.register-form label.trabaja-file__trigger:hover,
+.register-form label.doc-file__trigger:hover,
+.trabaja-form label.trabaja-file__trigger:hover,
+label.trabaja-file__trigger:hover,
+label.doc-file__trigger:hover {
+  background: var(--color-brand-gold-dark, #947A3C) !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(185, 152, 75, 0.34);
+}
+
+.user-panel-content .register-form label.trabaja-file__trigger:active,
+.user-panel-content .register-form label.doc-file__trigger:active,
+label.trabaja-file__trigger:active,
+label.doc-file__trigger:active {
+  transform: translateY(0);
+  color: #fff !important;
+}
+
+.user-panel-content .register-form label.trabaja-file__trigger i,
+.user-panel-content .register-form label.doc-file__trigger i,
+.register-form label.trabaja-file__trigger i,
+.register-form label.doc-file__trigger i,
+label.trabaja-file__trigger i,
+label.doc-file__trigger i {
+  color: #fff !important;
+  margin-right: 0 !important;
+  width: auto;
+}
+
+.trabaja-file__input:focus-visible + .trabaja-file__trigger,
+.doc-file__input:focus-visible + .doc-file__trigger {
+  outline: 2px solid var(--color-brand-gold, #B9984B);
+  outline-offset: 3px;
+}
+
+.trabaja-file--has-file label.trabaja-file__trigger,
+.doc-file--has-file label.doc-file__trigger,
+.user-panel-content .register-form .trabaja-file--has-file label.trabaja-file__trigger,
+.user-panel-content .register-form .doc-file--has-file label.doc-file__trigger {
+  background: var(--color-brand-green, #50853f) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(80, 133, 63, 0.28);
+}
+
+.trabaja-file--has-file label.trabaja-file__trigger:hover,
+.doc-file--has-file label.doc-file__trigger:hover,
+.user-panel-content .register-form .trabaja-file--has-file label.trabaja-file__trigger:hover,
+.user-panel-content .register-form .doc-file--has-file label.doc-file__trigger:hover {
+  background: #3f6b32 !important;
+  color: #fff !important;
+}
+
+.trabaja-file__name,
+.doc-file__name {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-text-medium, #6b7280);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trabaja-file--has-file .trabaja-file__name,
+.doc-file--has-file .doc-file__name {
+  color: var(--color-text-dark);
+  font-weight: 600;
+}

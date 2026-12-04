@@ -1,0 +1,258 @@
+/* Landing pública Comunidad — mismo shell que Trabaja / Contacto */
+
+.comu-landing-panel {
+  text-align: left;
+}
+
+.comu-landing-hero {
+  margin: 0 0 28px;
+  padding: clamp(22px, 3.5vw, 32px);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--color-brand-gold, #B9984B), var(--color-brand-gold-dark, #947A3C));
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.comu-landing-hero__eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.comu-landing-hero h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.comu-landing-hero p {
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.65;
+  font-size: 1rem;
+}
+
+.comu-landing-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.comu-landing-stat,
+.comu-landing-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.92rem;
+  color: #fff;
+}
+
+.comu-landing-stat strong,
+.comu-landing-price strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.comu-landing-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.comu-landing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: transform .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.comu-landing-btn:hover {
+  transform: translateY(-1px);
+}
+
+.comu-landing-btn--primary {
+  background: #fff;
+  color: var(--color-brand-gold-dark, #947A3C);
+  border-color: #fff;
+}
+
+.comu-landing-btn--primary:hover {
+  background: #f8f4ea;
+  color: var(--color-brand-gold-dark, #947A3C);
+}
+
+.comu-landing-btn--outline {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.comu-landing-btn--outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: #fff;
+}
+
+.comu-landing-btn--light {
+  background: #fff;
+  color: var(--color-brand-gold-dark, #947A3C);
+  border-color: #fff;
+}
+
+.comu-landing-btn--ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.comu-landing-hero .comu-landing-note {
+  margin: 20px 0 0;
+  padding-top: 4px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+}
+
+.comu-landing-note--ok {
+  font-weight: 600;
+}
+
+.comu-landing-section {
+  margin: 0 0 28px;
+}
+
+.comu-landing-section__head {
+  margin-bottom: 16px;
+}
+
+.comu-landing-section__head h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  color: var(--color-text-dark);
+}
+
+.comu-landing-section__head p {
+  margin: 0;
+  color: var(--color-text-medium, #6b7280);
+  font-size: 0.98rem;
+}
+
+.comu-landing-benefits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.comu-landing-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(185, 152, 75, 0.22);
+  background: rgba(185, 152, 75, 0.05);
+  color: var(--color-text-dark);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.comu-landing-benefits li i {
+  margin-top: 3px;
+  color: var(--color-brand-gold-dark, #947A3C);
+}
+
+.comu-landing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.comu-landing-card {
+  margin: 0;
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--color-input-border, #d9dbbc);
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.comu-landing-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--color-brand-gold, #B9984B), var(--color-brand-gold-dark, #947A3C));
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.comu-landing-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--color-text-dark);
+}
+
+.comu-landing-card p {
+  margin: 0;
+  color: var(--color-text-medium, #6b7280);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.comu-landing-cta-final {
+  margin: 8px 0 0;
+  padding: clamp(28px, 4vw, 40px) clamp(18px, 3vw, 28px);
+  border-radius: 16px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-brand-gold, #B9984B), var(--color-brand-gold-dark, #947A3C));
+  color: #fff;
+}
+
+.comu-landing-cta-final h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+}
+
+.comu-landing-cta-final p {
+  margin: 0 auto 18px;
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.6;
+}
+
+.comu-landing-cta-final .comu-landing-cta {
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .comu-landing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .comu-landing-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,428 @@
+/* Componentes home estilo Grogin */
+
+.home-section {
+  margin-bottom: 40px;
+  --home-section-x: 16px;
+  padding-inline: var(--home-section-x);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+main.home-main.container {
+  max-width: var(--container-max, 1320px);
+  padding-left: 0;
+  padding-right: 0;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.home-section--offers {
+  background: var(--color-surface);
+  border-radius: var(--radius-card, 12px);
+  padding: 20px 0;
+  box-shadow: var(--shadow-card);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  padding-left: 0;
+  padding-right: 0;
+  flex-wrap: wrap;
+}
+
+.section-header__text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  row-gap: 4px;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Títulos de módulo: Montserrat */
+.home-section .section-title,
+body.site-public .module-section-title {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-bottom: none;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #111111;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.home-section .section-subtitle,
+.catalogo-header .section-subtitle,
+.catalogo-section .section-subtitle {
+  margin: 0;
+  display: inline;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+.section-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-section-arrow {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-dark);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.btn-section-arrow:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-alpha-06);
+}
+
+.btn-section-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.section-link-all {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-btn, 8px);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.section-link-all:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Grids productos home – 6 columnas, mismo ancho que bloque de título */
+.home-main .home-section .productos,
+.home-main .home-section #nuevos,
+.home-main .home-section #destacados,
+.home-main .home-section #prod-cat-destacados {
+  --home-card-gap: 4px;
+  --home-card-cols: 6;
+  display: grid;
+  grid-template-columns: repeat(var(--home-card-cols), minmax(0, 1fr));
+  justify-content: stretch;
+  justify-items: stretch;
+  align-items: stretch;
+  gap: var(--home-card-gap);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 4px;
+  margin-bottom: 28px;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.home-main .home-section #nuevos .producto,
+.home-main .home-section #destacados .producto,
+.home-main .home-section #prod-cat-destacados .producto {
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.home-main .home-section .producto p,
+.home-main .home-section .producto .producto-category {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.home-section--offers {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Tarjetas producto estilo Grogin */
+.producto {
+  width: 100%;
+  max-width: 280px;
+  margin: 0;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-card, 12px);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  box-sizing: border-box;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  cursor: pointer;
+}
+
+.producto:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+.producto > div:first-child {
+  position: relative;
+  width: 100%;
+  padding: 8px;
+  background: var(--color-background);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.producto img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.producto:hover img {
+  transform: scale(1.03);
+  filter: none;
+}
+
+.producto p {
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin: 0 0 6px;
+  min-height: 2.4em;
+}
+
+.producto-category {
+  font-size: 0.75rem;
+  color: var(--color-text-medium);
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.producto-meta {
+  text-align: left;
+}
+
+.producto .price,
+.producto .price-container .price {
+  color: var(--color-primary) !important;
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+}
+
+.producto .price--discount,
+.producto .price-container .price--discount {
+  color: var(--color-desc-badge) !important;
+}
+
+.producto .price-old {
+  color: var(--color-text-light) !important;
+}
+
+.badge-discount-circle {
+  background: var(--color-accent-orange) !important;
+  color: #fff !important;
+  font-size: 0.7rem !important;
+  width: 42px !important;
+  height: 42px !important;
+}
+
+.btn-card-fav {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border-light) !important;
+}
+
+/* Banners ofertas */
+.publicidad-ofertas-wrapper {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+}
+
+.banner-item-oferta {
+  border-radius: var(--radius-card, 12px) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.banner-item-oferta img {
+  border-radius: var(--radius-card, 12px) !important;
+}
+
+/* Banner pie */
+.publicidad-pie-pagina {
+  padding: 16px !important;
+  background: var(--color-background);
+}
+
+.banner-item-pie-carousel img,
+.banner-item-pie img {
+  border-radius: var(--radius-card, 12px);
+}
+
+/* Destacados header legacy – ocultar si queda */
+.destacados-header {
+  display: none;
+}
+
+.btn-destacados-arrow {
+  display: none;
+}
+
+/* Banner ofertas – dimensiones Slick */
+.publicidad-ofertas-wrapper {
+  overflow: hidden;
+}
+
+.banner-item-oferta {
+  width: 600px;
+  height: 220px;
+  margin: 0 10px;
+  outline: none;
+}
+
+.banner-item-oferta img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .publicidad-ofertas-wrapper {
+    padding: 0 10px !important;
+  }
+
+  #bannerOfertasCarousel .slick-track {
+    display: flex;
+    align-items: center;
+  }
+
+  .banner-item-oferta {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0;
+    padding: 0 5px;
+  }
+
+  .banner-item-oferta img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 600 / 220;
+  }
+
+  .slick-dots {
+    bottom: -20px;
+  }
+}
+
+/* Bloque vacío estándar: fondo blanco, icono al costado del texto */
+body.site-public .section-empty-block {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 12px;
+  text-align: center;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  min-height: 0;
+  background: #ffffff;
+  background-color: #ffffff;
+  border-radius: var(--radius-card, 12px);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+}
+
+body.site-public .section-empty-block__icon {
+  font-size: 1.25rem;
+  color: var(--color-brand-red, #c7425b);
+  margin: 0;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+body.site-public .section-empty-block__text {
+  margin: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-medium);
+  line-height: 1.35;
+  text-align: center;
+}
+
+body.site-public .section-empty-block--compact {
+  padding: 10px 12px;
+  gap: 8px 10px;
+}
+
+body.site-public .section-empty-block--compact .section-empty-block__icon {
+  font-size: 1.1rem;
+}
+
+body.site-public .section-empty-block--compact .section-empty-block__text {
+  font-size: 0.825rem;
+  font-weight: 400;
+}
+
+body.site-public .section-empty-block .btn,
+body.site-public .section-empty-block__action {
+  flex: 1 1 100%;
+  margin-top: 4px;
+  align-self: center;
+  width: auto;
+}
+
+@media (max-width: 600px) {
+  body.site-public .section-empty-block {
+    padding: 10px 14px;
+    gap: 8px 10px;
+  }
+
+  body.site-public .section-empty-block__icon {
+    font-size: 1.15rem;
+  }
+
+  body.site-public .section-empty-block__text {
+    font-size: 0.875rem;
+  }
+}

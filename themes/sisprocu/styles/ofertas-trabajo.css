@@ -1,0 +1,891 @@
+/* Bolsa de trabajo — listado, detalle y panel afiliado */
+/* Listado: panel full-bleed + contenido a --container-max (como marketplace) */
+
+body.page-empleos {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body.page-empleos > header.site-header,
+body.page-empleos > .dir-breadcrumb {
+  flex-shrink: 0;
+}
+body.page-empleos > footer {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+body.site-public main.empleos-page {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  margin-bottom: 0;
+  padding: 0;
+  background: #fff !important;
+  background-color: #fff !important;
+  box-sizing: border-box;
+}
+
+.empleos-page__panel {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.empleos-page__inner {
+  width: 100%;
+  max-width: var(--container-max, 1320px);
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 28px) clamp(16px, 3vw, 32px) 40px;
+  box-sizing: border-box;
+}
+
+.empleos-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border-light, #eee);
+}
+
+.empleos-page__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.empleos-page__title {
+  margin: 0;
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  color: var(--color-text-heading, #1a1a1a);
+  white-space: nowrap;
+}
+
+.empleos-page__subtitle {
+  margin: 0;
+  color: var(--color-text-medium, #666);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.empleos-page__subtitle::before {
+  content: '—';
+  margin-right: 12px;
+  color: var(--color-border-light, #ddd);
+}
+
+.empleos-page__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 20px;
+  white-space: nowrap;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.empleos-page__filters {
+  margin-bottom: 18px;
+}
+
+.empleos-page__filters-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 14px;
+  align-items: center;
+}
+
+.empleos-page__field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.empleos-page__field--grow {
+  flex: 1;
+}
+
+.empleos-page__label {
+  flex: 0 0 auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-medium, #666);
+  white-space: nowrap;
+}
+
+.empleos-page__field input,
+.empleos-page__field select {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 38px;
+  border: 1px solid var(--color-border-light, #ddd);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font: inherit;
+  background: #fff;
+}
+
+.empleos-page__filters-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.empleos-page__filters-actions .directorio-results__submit {
+  min-width: 120px;
+}
+
+.empleos-page__filters-toggle {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-light, #ddd);
+  background: var(--color-surface, #fff);
+  color: var(--color-text-medium, #666);
+  cursor: pointer;
+  font: inherit;
+}
+
+.empleos-page__filters-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border-light, #eee);
+}
+
+.empleos-page__filters-extra[hidden] {
+  display: none !important;
+}
+
+.empleos-page__filters-extra-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+
+.empleos-page__filters-extra-row .empleos-page__field {
+  max-width: 360px;
+}
+
+.empleos-page__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.empleos-page__grid.directorio-grid {
+  justify-content: start;
+}
+
+.empleos-page__chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-light, #ddd);
+  background: var(--color-surface, #fff);
+  color: var(--color-text-medium, #666);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.empleos-page__chip.is-active,
+.empleos-page__chip:hover {
+  border-color: var(--color-brand-primary, #8b1a2b);
+  color: var(--color-brand-primary, #8b1a2b);
+  background: rgba(139, 26, 43, 0.06);
+}
+
+.empleos-page__count {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--color-text-medium, #666);
+}
+
+.empleos-page__empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--color-text-medium, #666);
+}
+
+.empleos-page__pagination {
+  margin-top: 24px;
+}
+
+.empleos-page__pagination.admin-pagination-root {
+  --pg-primary: var(--color-brand-gold, #B9984B);
+  --pg-primary-soft: color-mix(in srgb, var(--color-brand-gold, #B9984B) 18%, transparent);
+}
+
+.empleos-page__grid .dir-card__rubro--media {
+  top: 10px;
+  bottom: auto;
+}
+
+.ot-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.06);
+  color: inherit;
+}
+
+.ot-badge--salario {
+  background: rgba(34, 139, 34, 0.12);
+  color: #1a6b1a;
+}
+
+.ot-badge--publicado { background: rgba(34, 139, 34, 0.12); }
+.ot-badge--cerrado { background: rgba(128, 128, 128, 0.15); }
+.ot-badge--oculto { background: rgba(200, 80, 80, 0.12); }
+
+.ot-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+}
+
+.ot-card-empresa {
+  font-weight: 600;
+  margin: 0.15rem 0 0.35rem;
+  color: var(--color-text-dark, #222);
+}
+
+.dir-card--empleo {
+  cursor: pointer;
+}
+
+.dir-card--empleo:focus-visible {
+  outline: 2px solid var(--color-brand-gold, #B9984B);
+  outline-offset: 2px;
+}
+
+.dir-card--empleo .dir-card__desc a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dir-card--empleo .dir-card__desc a:hover {
+  color: var(--color-brand-gold, #B9984B);
+}
+
+.dir-card--empleo .dir-card__media img {
+  min-height: 0;
+}
+
+.dir-card--empleo .dir-card__meta-item {
+  display: inline;
+}
+
+.dir-card--empleo .dir-card__meta-item + .dir-card__meta-item::before {
+  content: ' · ';
+}
+
+.dir-card--empleo .dir-card__link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-brand-gold, #B9984B);
+  text-decoration: none;
+}
+
+.dir-card--empleo .dir-card__link:hover {
+  color: var(--color-brand-gold-dark, #947A3C);
+  text-decoration: underline;
+}
+
+/* Detalle público — full-bleed hasta el footer (sin ver fondo) */
+body.site-public main.empleos-page--detalle {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  margin-bottom: 0;
+  padding: 0;
+  background: #fff !important;
+  background-color: #fff !important;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.empleos-page--detalle .empleos-page__panel,
+.empleos-page--detalle .empleo-detail-panel {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.empleo-detail-panel,
+.empleo-detail {
+  text-align: left;
+}
+
+.empleo-detail-panel {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.empleo-detail-empty {
+  margin: 0 0 1rem;
+  color: var(--color-text-medium, #666);
+}
+
+.empleo-detail__hero {
+  position: relative;
+  margin: 0 0 20px;
+  border-radius: 14px;
+  overflow: hidden;
+  max-height: 320px;
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+.empleo-detail__hero-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--color-brand-primary, #8b1a2b);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.empleo-detail__banner {
+  width: 100%;
+  height: clamp(180px, 32vw, 280px);
+  object-fit: cover;
+  display: block;
+}
+
+.empleo-detail__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.45) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.empleo-detail__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border-light, #eee);
+}
+
+.empleo-detail__header-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+
+.empleo-detail__header h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  color: var(--color-text-heading, #1a1a1a);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.empleo-detail__empresa {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-brand-gold, #b8860b);
+  text-align: left;
+}
+
+.empleo-detail__empresa a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.empleo-detail__empresa a:hover {
+  text-decoration: underline;
+}
+
+.empleo-detail__views {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-medium, #666);
+  white-space: nowrap;
+}
+
+.empleo-detail__highlights {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.empleo-detail__highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-light, #eee);
+  background: var(--color-surface-alt, #f8fafc);
+  text-align: center;
+}
+
+.empleo-detail__highlight > i {
+  color: var(--color-brand-primary, #8b1a2b);
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.empleo-detail__highlight--salario {
+  background: rgba(34, 139, 34, 0.08);
+  border-color: rgba(34, 139, 34, 0.2);
+}
+
+.empleo-detail__highlight--salario > i {
+  color: #1a6b1a;
+}
+
+.empleo-detail__highlight-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-medium, #666);
+  text-align: center;
+}
+
+.empleo-detail__highlight-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-heading, #222);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.empleo-detail__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  gap: 24px;
+  align-items: start;
+}
+
+.empleo-detail__main {
+  min-width: 0;
+}
+
+.empleo-detail__block {
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-light, #eee);
+  background: #fff;
+}
+
+.empleo-detail__block-title {
+  margin: 0 0 12px;
+  font-family: var(--font-heading, inherit);
+  font-size: 1.05rem;
+  color: var(--color-text-heading, #1a1a1a);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.empleo-detail__block-title i {
+  color: var(--color-brand-gold, #b8860b);
+  font-size: 0.95rem;
+}
+
+.empleo-detail__text {
+  line-height: 1.65;
+  color: var(--color-text-medium, #444);
+}
+
+.empleo-detail__meta {
+  margin: 0;
+  padding: 0;
+}
+
+.empleo-detail__meta-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 180px) 1fr;
+  gap: 8px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border-light, #eee);
+}
+
+.empleo-detail__meta-row:last-child {
+  border-bottom: none;
+}
+
+.empleo-detail__meta-row dt {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-heading, #333);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.empleo-detail__meta-row dt i {
+  color: var(--color-brand-gold, #b8860b);
+  width: 1em;
+}
+
+.empleo-detail__meta-row dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-text-medium, #555);
+}
+
+.empleo-detail__cierre-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-brand-primary, #8b1a2b);
+}
+
+.empleo-detail__aside {
+  position: sticky;
+  top: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.empleo-detail__apply-card {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  background: linear-gradient(180deg, #fff 0%, #fafafa 100%);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.empleo-detail__company {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border-light, #eee);
+  min-width: 0;
+}
+
+.empleo-detail__company > div {
+  min-width: 0;
+}
+
+.empleo-detail__company-logo {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--color-border-light, #eee);
+  background: #fff;
+}
+
+.empleo-detail__company-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-medium, #888);
+}
+
+.empleo-detail__company-name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-heading, #222);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.empleo-detail__company-name:hover {
+  color: var(--color-brand-primary, #8b1a2b);
+}
+
+.empleo-detail__apply-title {
+  margin: 0 0 6px;
+  font-family: var(--font-heading, inherit);
+  font-size: 1.15rem;
+  color: var(--color-text-heading, #1a1a1a);
+}
+
+.empleo-detail__apply-intro {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--color-text-medium, #666);
+  line-height: 1.45;
+}
+
+.empleo-detail__apply-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.empleo-detail__apply-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.empleo-detail__apply-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.empleo-detail__apply-btn--wa {
+  background: #25d366;
+  color: #fff;
+}
+
+.empleo-detail__apply-btn--email {
+  background: var(--color-brand-primary, #8b1a2b);
+  color: #fff;
+}
+
+.empleo-detail__apply-btn--phone {
+  background: #fff;
+  color: var(--color-text-heading, #333);
+  border: 1px solid var(--color-border-light, #ddd);
+}
+
+.empleo-detail__apply-btn--outline {
+  background: transparent;
+  color: var(--color-brand-primary, #8b1a2b);
+  border: 1px solid var(--color-brand-primary, #8b1a2b);
+}
+
+.empleo-detail__apply-empty {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: var(--color-text-medium, #666);
+  line-height: 1.45;
+}
+
+.empleo-detail-back {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-light, #eee);
+  font-size: 0.92rem;
+}
+
+.empleo-detail-back a {
+  color: var(--color-brand-gold, #B9984B);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.empleo-detail-back a:hover {
+  color: var(--color-brand-gold-dark, #947A3C);
+  text-decoration: underline;
+}
+
+/* Panel afiliado */
+.afiliado-empleos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+}
+
+.afiliado-empleos-full {
+  grid-column: 1 / -1;
+}
+
+.afiliado-empleos-grid label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.afiliado-empleos-grid input,
+.afiliado-empleos-grid select,
+.afiliado-empleos-grid textarea {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: 8px;
+}
+
+.afiliado-emp-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.afiliado-emp-item {
+  border: 1px solid var(--color-border, #eee);
+  border-radius: 10px;
+  padding: 1rem;
+  background: #fff;
+}
+
+.afiliado-emp-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.afiliado-emp-item__head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.afiliado-emp-item__meta {
+  margin: 0.15rem 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #666);
+}
+
+.afiliado-emp-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.dir-btn--sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .empleo-detail__split {
+    grid-template-columns: 1fr;
+  }
+
+  .empleo-detail__aside {
+    position: static;
+  }
+
+  .empleos-page__filters-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .afiliado-empleos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .empleo-detail__meta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .empleo-detail__highlights {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .empleo-detail__header {
+    flex-direction: column;
+  }
+
+  .empleos-page__filters-extra-row .empleos-page__field {
+    max-width: none;
+    width: 100%;
+  }
+
+  .empleos-page__label {
+    min-width: 72px;
+  }
+
+  .empleos-page__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .empleos-page__intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .empleos-page__subtitle::before {
+    display: none;
+  }
+
+  .empleos-page__title {
+    white-space: normal;
+  }
+
+  .empleos-page__cta {
+    justify-content: center;
+  }
+}

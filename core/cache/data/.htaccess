@@ -1,0 +1,2 @@
+# Bloquear acceso web a archivos de caché de datos.
+Require all denied

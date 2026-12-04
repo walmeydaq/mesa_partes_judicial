@@ -1,0 +1,3 @@
+-- Normaliza URLs de menus_admin a rutas limpias /admin/{modulo}
+-- Aplicar con: php core/migrations/apply_menus_admin_urls_limpias.php
+-- Ejemplo: ../dashboard_ventas/dashboard_ventas.php → /admin/dashboard_ventas

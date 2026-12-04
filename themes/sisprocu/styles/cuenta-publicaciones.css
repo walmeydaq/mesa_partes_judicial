@@ -1,0 +1,417 @@
+/**
+ * Mis publicaciones — panel cuenta (compositor estilo Facebook)
+ */
+
+.cuenta-pub-section__head h2,
+.cuenta-pub-section__head .panel-section__title {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--color-text-dark, #1a1a1a);
+  text-align: left;
+}
+
+.cuenta-pub-section__head .section-description {
+  margin: 0 0 20px;
+  color: var(--color-text-medium, #666);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.panel-message--observacion {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+.cuenta-pub-composer {
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border-light, #e8e8e8);
+  border-radius: 12px;
+  padding: 12px 16px 12px;
+  margin-bottom: 22px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.cuenta-pub-section > .cuenta-pub-composer {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 22px;
+  box-sizing: border-box;
+}
+
+.cuenta-pub-section > .cuenta-pub-composer textarea {
+  margin-top: 4px;
+}
+
+.cuenta-pub-composer__title {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-dark, #1a1a1a);
+}
+
+.cuenta-pub-composer__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.cuenta-pub-composer__avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid var(--color-border-light);
+  box-sizing: border-box;
+}
+
+.cuenta-pub-composer__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+}
+
+.cuenta-pub-composer__avatar-wrap img.cuenta-pub-composer__avatar {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  transform: none;
+  object-fit: contain;
+  object-position: center center;
+  border-radius: 0;
+  background: #fff;
+}
+
+.cuenta-pub-composer__avatar--initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-brand-gold, #b9984b), var(--color-brand-gold-dark, #8a6d2f));
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.cuenta-pub-composer__meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cuenta-pub-composer__autor-label {
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-medium, #666);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.cuenta-pub-composer__autor-select {
+  flex: 1 1 160px;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.875rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.cuenta-pub-composer__autor-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-dark, #1a1a1a);
+}
+
+.afiliado-pub-composer-wrap {
+  margin-bottom: 20px;
+}
+
+.afiliado-pub-composer-wrap .cuenta-pub-composer {
+  margin-bottom: 0;
+}
+
+.afiliado-inicio-block--publicaciones .afiliado-pub-composer-wrap {
+  margin-bottom: 14px;
+}
+
+.cuenta-pub-composer textarea {
+  width: 100%;
+  border: none;
+  resize: vertical;
+  min-height: 52px;
+  padding: 2px 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-family: inherit;
+  background: transparent;
+  color: var(--color-text-dark, #1a1a1a);
+}
+
+.cuenta-pub-composer textarea:focus {
+  outline: none;
+}
+
+.cuenta-pub-composer textarea::placeholder {
+  color: var(--color-text-muted, #999);
+}
+
+.cuenta-pub-preview {
+  position: relative;
+  margin: 0 0 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-bg-soft, #f5f5f5);
+}
+
+.cuenta-pub-preview__img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.cuenta-pub-preview__remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cuenta-pub-composer__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid var(--color-border-light, #e8e8e8);
+}
+
+.cuenta-pub-composer__actions-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cuenta-pub-composer__toolbar-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-medium, #666);
+  white-space: nowrap;
+}
+
+.cuenta-pub-composer__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #45bd62;
+  font-size: 1.1rem;
+  transition: background 0.15s;
+}
+
+.cuenta-pub-composer__tool:hover {
+  background: rgba(69, 189, 98, 0.12);
+}
+
+.cuenta-pub-composer__footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.cuenta-pub-composer__submit {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 112px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-brand-gold, #b9984b);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.cuenta-pub-composer__submit:hover:not(:disabled) {
+  background: var(--color-brand-gold-dark, #8a6d2f);
+}
+
+.cuenta-pub-composer__submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cuenta-pub-feed-wrap__title {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-dark, #1a1a1a);
+}
+
+.cuenta-pub-feed:has(> .section-empty-block) {
+  max-width: none;
+  margin: 0;
+}
+
+.cuenta-pub-feed .section-empty-block {
+  width: 100%;
+}
+
+.cuenta-pub-feed .pub-feed__card {
+  margin-bottom: 16px;
+}
+
+.cuenta-pub-feed .pub-feed__content-wrap--clamp .pub-feed__content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.cuenta-pub-feed .pub-feed__toggle-text[hidden] {
+  display: none !important;
+}
+
+.cuenta-pub-estado {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin: 2px 0 4px;
+}
+
+.cuenta-pub-estado--pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cuenta-pub-observacion-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.cuenta-pub-observacion-notice i {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.cuenta-pub-estado--oculto {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.cuenta-pub-card__tipo {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #999);
+  margin-top: 1px;
+}
+
+.cuenta-pub-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--color-border-light, #e8e8e8);
+  background: #fff;
+}
+
+.pub-feed__avatar-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-brand-gold, #b9984b), var(--color-brand-gold-dark, #8a6d2f));
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+  .cuenta-pub-composer {
+    padding: 10px 12px 10px;
+  }
+
+  .cuenta-pub-composer__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .cuenta-pub-composer__actions-left {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .cuenta-pub-composer__footer {
+    justify-content: stretch;
+  }
+
+  .cuenta-pub-composer__submit {
+    width: 100%;
+  }
+
+  .cuenta-pub-card__actions {
+    flex-direction: column;
+  }
+
+  .cuenta-pub-card__actions .btn,
+  .cuenta-pub-card__actions a,
+  .cuenta-pub-card__actions button {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+    text-align: center;
+  }
+}

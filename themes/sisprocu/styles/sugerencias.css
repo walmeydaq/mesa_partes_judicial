@@ -1,0 +1,96 @@
+/* Sugerencias — reutiliza contacto.css + AdminMediaTile */
+
+.sugerencias-page-panel .sugerencias-form {
+  max-width: 720px;
+}
+
+.sugerencias-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--color-input-border, #d9dbbc);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+  color: var(--color-text-dark);
+}
+
+.sugerencias-form select:focus {
+  border-color: var(--color-brand-gold, #B9984B);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(185, 152, 75, 0.15);
+}
+
+/* Tile de imagen a ancho completo del grid */
+.sugerencias-form .contacto-form__grid > .form-group:has(.admin-media) {
+  grid-column: 1 / -1;
+}
+
+.sugerencias-form .admin-media-tile__plus {
+  color: #947A3C;
+  border-color: #e8d9a8;
+}
+
+/* Captcha: label + imagen + refresh + input en una sola fila */
+.sugerencias-form .sugerencias-captcha {
+  margin-top: 0.5rem;
+}
+
+.sugerencias-form .sugerencias-captcha__row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.sugerencias-form .sugerencias-captcha__label {
+  margin: 0;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--color-text-dark);
+}
+
+.sugerencias-form .sugerencias-captcha__row img {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--color-input-border, #d9dbbc);
+}
+
+.sugerencias-form .sugerencias-captcha__row .btn-refresh {
+  flex: 0 0 36px;
+}
+
+.sugerencias-form .sugerencias-captcha__row input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .sugerencias-form .contacto-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sugerencias-form .sugerencias-captcha__row {
+    flex-wrap: wrap;
+  }
+
+  .sugerencias-form .sugerencias-captcha__label {
+    flex: 1 1 100%;
+  }
+
+  .sugerencias-form .sugerencias-captcha__row input[type="text"] {
+    flex: 1 1 120px;
+  }
+}

@@ -1,0 +1,209 @@
+/* ============================================================
+   pedido_pago.css — Pasarela de pago (Culqi / Yape / Plin)
+============================================================ */
+
+.pago-page { padding: 24px 16px; max-width: 1100px; margin: 0 auto; }
+.pago-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 20px;
+}
+@media (max-width: 900px) {
+  .pago-layout { grid-template-columns: 1fr; }
+}
+
+.pago-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .06);
+  border: 1px solid #e2e8f0;
+}
+.pago-card h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: #0f172a;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 8px;
+}
+
+.pago-resumen-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 5px 0;
+  font-size: 0.9rem;
+  color: #334155;
+}
+.pago-resumen-row b { color: #0f172a; }
+.pago-resumen-row.total {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e0;
+  font-size: 1.1rem;
+}
+.pago-resumen-row.total b { color: #c0b302; font-size: 1.2rem; }
+
+.pago-resumen-meta p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  color: #475569;
+}
+.pago-resumen-meta i { color: #2563eb; width: 18px; }
+
+.pago-envio-desc {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #d1fae5;
+  border: 1px solid #10b981;
+  border-radius: 6px;
+  color: #065f46;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.pago-envio-desc i { color: #059669; margin-right: 4px; }
+
+/* ===== Tabs ===== */
+.pago-tabs {
+  display: flex; gap: 4px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+.pago-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 10px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all .15s ease;
+}
+.pago-tab:hover { background: #e2e8f0; }
+.pago-tab.active {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, .25);
+}
+
+.pago-tab-content { animation: fadeIn .15s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== QR Yape/Plin ===== */
+.pago-qr-block {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) { .pago-qr-block { grid-template-columns: 1fr; text-align: center; } }
+.pago-qr-img { width: 200px; height: 200px; object-fit: contain; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; }
+.pago-qr-placeholder {
+  width: 200px; height: 200px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #fff; border: 1px dashed #cbd5e0; border-radius: 8px;
+  color: #94a3b8; font-size: 0.85rem; text-align: center;
+}
+.pago-qr-placeholder i { font-size: 2.5rem; margin-bottom: 4px; }
+.pago-qr-block p { margin: 4px 0; font-size: 0.9rem; color: #334155; }
+.pago-qr-block b, .pago-qr-block strong { color: #0f172a; }
+
+/* ===== Voucher form ===== */
+.voucher-form { display: flex; flex-direction: column; gap: 8px; }
+.voucher-form label {
+  font-weight: 600; font-size: 0.82rem; color: #475569;
+  margin-top: 4px;
+}
+.voucher-form input[type="file"],
+.voucher-form input[type="text"] {
+  padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 6px;
+  font-size: 0.9rem; background: #fff; width: 100%;
+}
+.voucher-form input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.voucher-form button { margin-top: 10px; }
+
+/* ===== Avisos ===== */
+.pago-aviso {
+  padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; line-height: 1.4;
+  background: #fef3c7; border: 1px solid #fbbf24; color: #92400e;
+}
+.pago-aviso.warn { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
+.pago-aviso.error { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+.pago-aviso.ok { background: #d1fae5; border-color: #10b981; color: #065f46; }
+
+.pago-back {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pago-back__left,
+.pago-back__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pago-back__right {
+  margin-left: auto;
+}
+
+.pago-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 12px;
+  min-height: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: #6c757d;
+  color: #fff;
+  border: 1px solid #6c757d;
+  transition: filter 0.2s ease;
+}
+
+.pago-back-btn:hover {
+  filter: brightness(92%);
+  color: #fff;
+  text-decoration: none;
+}
+
+.pago-back-btn i {
+  font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+  .pago-back {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pago-back__left,
+  .pago-back__right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pago-back__right {
+    margin-left: 0;
+  }
+}

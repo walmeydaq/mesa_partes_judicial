@@ -1,0 +1,2 @@
+-- Característica de plan: comentarios y valoraciones (idempotente vía apply_*.php)
+-- Fecha: 2026-07-26

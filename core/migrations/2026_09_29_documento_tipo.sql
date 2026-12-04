@@ -1,0 +1,4 @@
+-- El catálogo del documento es tipo_doc (demanda, resolución, etc.).
+-- No usa la tabla tipo_documento, que es la de expediente y caso.
+-- nro y anio son el número y el año que se escriben.
+-- anio_serie es el año del correlativo PI/PS.

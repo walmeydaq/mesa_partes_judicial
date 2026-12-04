@@ -1,0 +1,125 @@
+/* Mapa del sitio — índice de módulos */
+
+.mapa-sitio-panel {
+  text-align: left;
+}
+
+.mapa-sitio-panel .legal-page-panel__header h1 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mapa-sitio-panel .legal-page-panel__header h1 > i {
+  color: var(--color-brand-gold, #B9984B);
+  font-size: 0.9em;
+  line-height: 1;
+}
+
+.mapa-sitio-panel .legal-page-panel__intro {
+  text-align: center;
+  margin-left: 0;
+  margin-right: 0;
+  max-width: none;
+  width: 100%;
+}
+
+.mapa-sitio-body {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.mapa-sitio-sec {
+  margin: 0;
+  scroll-margin-top: calc(var(--header-height, 96px) + 16px);
+}
+
+.mapa-sitio-sec__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  color: var(--color-text-dark);
+}
+
+.mapa-sitio-sec__title i {
+  color: var(--color-brand-gold, #B9984B);
+}
+
+.mapa-sitio-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.mapa-sitio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-input-border, #d9dbbc);
+  border-radius: 12px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.mapa-sitio-card:hover {
+  border-color: var(--color-brand-gold, #B9984B);
+  background: rgba(185, 152, 75, 0.05);
+  box-shadow: 0 0 0 3px rgba(185, 152, 75, 0.12);
+}
+
+.mapa-sitio-card__icon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(185, 152, 75, 0.12);
+  color: var(--color-brand-gold, #B9984B);
+  font-size: 1rem;
+}
+
+.mapa-sitio-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mapa-sitio-card__title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--color-text-dark);
+  line-height: 1.35;
+}
+
+.mapa-sitio-card__desc {
+  font-size: 0.88rem;
+  color: var(--color-text-medium, #6b7280);
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .mapa-sitio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .mapa-sitio-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

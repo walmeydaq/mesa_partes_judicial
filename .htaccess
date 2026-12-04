@@ -1,0 +1,172 @@
+RewriteEngine On
+RewriteBase /
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+</IfModule>
+
+# Página de aterrizaje para rutas inexistentes (promo Comunidad)
+ErrorDocument 404 /404.php
+
+# Corregir URLs mal formadas (ruta de disco en el navegador)
+RewriteCond %{THE_REQUEST} \s/+C:/xampp/htdocs/(\S*) [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+xampp/htdocs/(\S*) [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# --- Redirecciones 301: URLs con .php → slug limpio (ruta absoluta + query) ---
+RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+suscribe_afiliado\.php[\s?] [NC]
+RewriteRule ^suscribe_afiliado\.php$ /afiliate [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+eventos_locales\.php[\s?] [NC]
+RewriteRule ^eventos_locales\.php$ /eventos [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+alertas_ciudadanas\.php[\s?] [NC]
+RewriteRule ^alertas_ciudadanas\.php$ /alertas_ciudadanas [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+se_busca\.php[\s?] [NC]
+RewriteRule ^se_busca\.php$ /se-busca [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+empleos\.php[\s?] [NC]
+RewriteRule ^empleos\.php$ /empleos [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+empleo\.php[\s?] [NC]
+RewriteRule ^empleo\.php$ /empleo [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+trabaja_con_nosotros\.php[\s?] [NC]
+RewriteRule ^trabaja_con_nosotros\.php$ /trabaja_con_nosotros [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+clima_chincha\.php[\s?] [NC]
+RewriteRule ^clima_chincha\.php$ /clima-chincha-alta [R=301,L,QSA]
+
+# Panel cuenta: cuenta.php → /cuenta (no /cuenta/cuenta)
+RewriteCond %{THE_REQUEST} \s/+modules/cuenta/cuenta\.php[\s?] [NC]
+RewriteRule ^modules/cuenta/cuenta\.php$ /cuenta [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+modules/cuenta/([a-z0-9_]+)\.php[\s?] [NC]
+RewriteRule ^modules/cuenta/.+\.php$ /cuenta/%1 [R=301,L,QSA]
+
+RewriteRule ^cuenta/cuenta/?$ /cuenta [R=301,L,QSA,NC]
+
+# Panel afiliado retirado: todo se gestiona en /cuenta
+RewriteRule ^modules/afiliado/afiliado\.php$ /cuenta/mi_panel [R=301,L,QSA]
+RewriteRule ^afiliado/catalogo/?$ /cuenta/mis_catalogos [R=301,L,QSA,NC]
+RewriteRule ^afiliado/empleos/?$ /cuenta/mis_empleos [R=301,L,QSA,NC]
+RewriteRule ^afiliado/?$ /cuenta/mi_panel [R=301,L,QSA,NC]
+
+# Legacy: perfil público /afiliado/{slug} → /{slug}/
+RewriteCond %{THE_REQUEST} \s/+afiliado/([a-z0-9-]+)/?[\s?] [NC]
+RewriteRule ^afiliado/([a-z0-9-]+)/?$ /$1/ [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s/+(models|core|includes|themes|js|img|admin|vendor|modules)/ [NC]
+RewriteRule ^ - [L]
+
+RewriteCond %{THE_REQUEST} \s/+([a-z0-9_]+)\.php[\s?] [NC]
+RewriteRule ^([a-z0-9_]+)\.php$ /%1/ [R=301,L,QSA]
+# --- Archivos y carpetas reales ---
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# PWA manifest dinámico
+RewriteRule ^manifest\.webmanifest$ manifest.php [L]
+
+# Sitemap estándar
+RewriteRule ^sitemap\.xml$ sitemap.xml.php [L]
+
+# robots.txt dinámico (Sitemap con URL absoluta)
+RewriteRule ^robots\.txt$ robots.php [L]
+
+# --- Slugs existentes (SEO / directorio) ---
+RewriteRule ^categoria/([a-z0-9-]+)/([a-z0-9-]+)/?$ catalogo.php?categoria_slug=$1&subcategoria_slug=$2 [L,QSA,NC]
+RewriteRule ^categoria/([a-z0-9-]+)/?$ catalogo.php?categoria_slug=$1 [L,QSA,NC]
+RewriteRule ^producto/([a-z0-9-]+)/?$ producto.php?slug=$1 [L,QSA,NC]
+
+RewriteRule ^directorio/?$ directorio.php [L,QSA,NC]
+RewriteRule ^directorio/([a-z0-9-]+)/?$ directorio.php?rubro_slug=$1 [L,QSA,NC]
+RewriteRule ^guia_turistica/(arqueologico|turismo|comercial|estatal|otro)/?$ guia_turistica.php?tipo=$1 [L,QSA,NC]
+RewriteRule ^guia_turistica/([a-z0-9-]+)/?$ guia_lugar.php?slug=$1 [L,QSA,NC]
+RewriteRule ^guia_turistica/?$ guia_turistica.php [L,QSA,NC]
+RewriteRule ^eventos/([a-z0-9-]+)/?$ evento_local.php?slug=$1 [L,QSA,NC]
+RewriteRule ^eventos/?$ eventos_locales.php [L,QSA,NC]
+RewriteRule ^festividades/?$ festividades.php [L,QSA,NC]
+RewriteRule ^alertas/([0-9]+)/?$ /alertas_ciudadanas/$1 [R=301,L,QSA,NC]
+RewriteRule ^alertas/?$ /alertas_ciudadanas [R=301,L,QSA,NC]
+RewriteRule ^alertas_ciudadanas/([0-9]+)/?$ alerta_ciudadana.php?id=$1 [L,QSA,NC]
+RewriteRule ^alertas_ciudadanas/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ alerta_ciudadana.php?slug=$1 [L,QSA,NC]
+RewriteRule ^alertas_ciudadanas/?$ alertas_ciudadanas.php [L,QSA,NC]
+RewriteRule ^se-busca/([0-9]+)/?$ se_busca_aviso.php?id=$1 [L,QSA,NC]
+RewriteRule ^se-busca/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ se_busca_aviso.php?slug=$1 [L,QSA,NC]
+RewriteRule ^se-busca/?$ se_busca.php [L,QSA,NC]
+RewriteRule ^empleos/?$ empleos.php [L,QSA,NC]
+RewriteRule ^empleo/?$ empleo.php [L,QSA,NC]
+RewriteRule ^trabaja_con_nosotros/?$ trabaja_con_nosotros.php [L,QSA,NC]
+RewriteRule ^historia_chincha/([a-z0-9_]+)/?$ /conoce_chincha/$1 [R=301,L,QSA,NC]
+RewriteRule ^historia_chincha/?$ /conoce_chincha [R=301,L,QSA,NC]
+RewriteRule ^conoce_chincha/([a-z0-9_]+)/?$ conoce_chincha.php?slug=$1 [L,QSA,NC]
+RewriteRule ^conoce_chincha/?$ conoce_chincha.php [L,QSA,NC]
+RewriteRule ^clima-chincha-alta/?$ clima_chincha.php [L,QSA,NC]
+RewriteRule ^afiliate/?$ suscribe_afiliado.php [L,QSA,NC]
+RewriteRule ^comunidad/?$ comunidad.php [L,QSA,NC]
+RewriteRule ^red_social/?$ red_social.php [L,QSA,NC]
+RewriteRule ^preguntas_frecuentes/?$ preguntas_frecuentes.php [L,QSA,NC]
+RewriteRule ^acceso_bloqueado/?$ acceso_bloqueado.php [L,QSA,NC]
+RewriteRule ^404/?$ 404.php [L,QSA,NC]
+RewriteRule ^libro_reclamaciones_hoja/?$ libro_reclamaciones_hoja.php [L,QSA,NC]
+RewriteRule ^libro_reclamaciones/?$ libro_reclamaciones.php [L,QSA,NC]
+RewriteRule ^newsletter_confirmar/?$ newsletter_confirmar.php [L,QSA,NC]
+RewriteRule ^newsletter_baja/?$ newsletter_baja.php [L,QSA,NC]
+RewriteRule ^encuestas/?$ encuestas.php [L,QSA,NC]
+RewriteRule ^encuesta/([a-z0-9\-]+)/?$ encuesta.php?slug=$1 [L,QSA,NC]
+RewriteRule ^noticias/([a-z0-9\-]+)/?$ noticia.php?slug=$1 [L,QSA,NC]
+RewriteRule ^noticias/?$ noticias.php [L,QSA,NC]
+RewriteRule ^marketplace/([a-z0-9-]+)/?$ marketplace-producto.php?slug=$1 [L,QSA,NC]
+RewriteRule ^marketplace/?$ marketplace.php [L,QSA,NC]
+
+# Redirigir rutas admin mal ubicadas en raíz → /admin/
+RewriteRule ^catalogo_afiliados/?$ admin/catalogo_afiliados [R=301,L,QSA,NC]
+RewriteRule ^catalogo_afiliados/([a-z0-9_]+)\.php$ admin/catalogo_afiliados/$1 [R=301,L,QSA,NC]
+RewriteRule ^catalogo_afiliados/([a-z0-9_]+)/?$ admin/catalogo_afiliados/$1 [R=301,L,QSA,NC]
+
+# --- Panel cuenta ---
+RewriteRule ^cuenta/mi_catalogo/?$ /cuenta/mis_catalogos [R=301,L,QSA,NC]
+RewriteRule ^cuenta/mis_datos/?$ /cuenta/mi_cuenta [R=301,L,QSA,NC]
+RewriteRule ^cuenta/dashboard_cuenta/?$ /cuenta/mi_panel [R=301,L,QSA,NC]
+RewriteRule ^cuenta/panel_cuenta/?$ /cuenta/mi_panel [R=301,L,QSA,NC]
+RewriteRule ^cuenta/?$ modules/cuenta/cuenta.php [L,QSA,NC]
+RewriteRule ^cuenta/([a-z0-9_]+)/?$ modules/cuenta/$1.php [L,QSA,NC]
+
+# --- Páginas públicas raíz ---
+RewriteRule ^login/?$ login.php [L,QSA,NC]
+RewriteRule ^registro/?$ registro.php [L,QSA,NC]
+RewriteRule ^aviso_verificacion_correo/?$ aviso_verificacion_correo.php [L,QSA,NC]
+RewriteRule ^verificar_correo/?$ verificar_correo.php [L,QSA,NC]
+RewriteRule ^contacto/?$ contacto.php [L,QSA,NC]
+RewriteRule ^ceo/?$ ceo.php [L,QSA,NC]
+RewriteRule ^sugerencias/?$ sugerencias.php [L,QSA,NC]
+RewriteRule ^catalogo/?$ catalogo.php [L,QSA,NC]
+RewriteRule ^carrito/?$ carrito.php [L,QSA,NC]
+RewriteRule ^recuperar_clave/nueva/?$ recuperar_clave_nueva.php [L,QSA,NC]
+RewriteRule ^recuperar_clave/?$ recuperar_clave.php [L,QSA,NC]
+RewriteRule ^sorteos/?$ sorteos.php [L,QSA,NC]
+RewriteRule ^publicar_evento/?$ publicar_evento.php [L,QSA,NC]
+RewriteRule ^completar_datos/?$ completar_datos.php [L,QSA,NC]
+RewriteRule ^pedido_previo/?$ pedido_previo.php [L,QSA,NC]
+RewriteRule ^pedido_pago/?$ pedido_pago.php [L,QSA,NC]
+RewriteRule ^pedido_confirmado/?$ pedido_confirmado.php [L,QSA,NC]
+
+# Perfil público afiliado: /{slug}/catalogo
+RewriteCond $1 !^(admin|afiliado|afiliate|alertas|alertas_ciudadanas|se-busca|carrito|catalogo|categoria|clima-chincha-alta|comunidad|red_social|contacto|cuenta|directorio|empleo|empleos|trabaja_con_nosotros|eventos|festividades|guia_turistica|ceo|conoce_chincha|historia_chincha|libro_reclamaciones|libro_reclamaciones_hoja|newsletter_confirmar|newsletter_baja|sugerencias|encuestas|encuesta|login|marketplace|noticias|preguntas_frecuentes|producto|registro|sorteos|completar_datos|pedido_previo|pedido_pago|pedido_confirmado|publicar_evento|recuperar_clave|registrar_cita|aviso_verificacion_correo|verificar_correo|acceso_bloqueado|404|models|modules|core|includes|themes|js|img|uploads|vendor|sitemap)$ [NC]
+RewriteRule ^([a-z0-9-]+)/catalogo/?$ afiliado_catalogo.php?slug=$1 [L,QSA,NC]
+
+# Perfil público afiliado en raíz: /{slug}/ → afiliado.php (si no existe {slug}.php)
+RewriteCond $1 !^(admin|afiliado|afiliate|alertas|alertas_ciudadanas|se-busca|carrito|catalogo|categoria|clima-chincha-alta|comunidad|red_social|contacto|cuenta|directorio|empleo|empleos|trabaja_con_nosotros|eventos|festividades|guia_turistica|ceo|conoce_chincha|historia_chincha|libro_reclamaciones|libro_reclamaciones_hoja|newsletter_confirmar|newsletter_baja|sugerencias|encuestas|encuesta|login|marketplace|noticias|preguntas_frecuentes|producto|registro|sorteos|completar_datos|pedido_previo|pedido_pago|pedido_confirmado|publicar_evento|recuperar_clave|registrar_cita|aviso_verificacion_correo|verificar_correo|acceso_bloqueado|404|models|modules|core|includes|themes|js|img|uploads|vendor|sitemap)$ [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1.php !-f
+RewriteRule ^([a-z0-9-]+)/?$ afiliado.php?slug=$1 [L,QSA,NC]
+
+# Cualquier otro PHP en raíz: /nombre → nombre.php
+RewriteRule ^([a-z0-9_]+)/?$ $1.php [L,QSA,NC]
