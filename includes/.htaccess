@@ -1,0 +1,12 @@
+# Bloquear ejecución HTTP de PHP en includes/ (helpers, vendor).
+# Excepciones: auth OAuth, captcha, consultas DNI/RUC públicas.
+# Se permiten CSS/JS estáticos (p. ej. pagination_admin.css).
+Options -Indexes
+<FilesMatch "(?i)^(?!auth_google\.php$|auth_facebook\.php$|captcha\.php$|api_dni\.php$|api_ruc\.php$).+\.(php|phtml|php\d*|phar|inc)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
