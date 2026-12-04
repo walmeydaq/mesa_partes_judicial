@@ -1,4 +1,4 @@
-name: CI-CD Sistema SISPROCU
+name: CI-CD Mesa de Partes
 
 on:
   push:
@@ -8,38 +8,24 @@ on:
 
 jobs:
   integracion:
-    name: CI - pruebas y build
+    name: CI - validar PHP
     runs-on: ubuntu-latest
     steps:
       - name: Obtener el codigo
         uses: actions/checkout@v6
 
-      - name: Preparar Node.js
-        uses: actions/setup-node@v5
+      - name: Preparar PHP
+        uses: shivammathur/setup-php@v2
         with:
-          node-version: 20
-          cache: npm
+          php-version: "8.2"
+          coverage: none
 
-      - name: Preparar Google Chrome
-        uses: browser-actions/setup-chrome@v2
-        with:
-          chrome-version: stable
-
-      - name: Instalar dependencias
-        run: npm ci
-
-      - name: Ejecutar pruebas
-        run: npm test -- --watch=false --browsers=ChromeHeadlessNoSandbox
-
-      - name: Generar build
-        run: npm run build -- --base-href /
-
-      - name: Guardar el build compilado
-        uses: actions/upload-artifact@v6
-        with:
-          name: angular-build
-          path: dist/tortasdfabricio/browser
-          if-no-files-found: error
+      - name: Validar sintaxis PHP
+        run: |
+          find . -type f -name '*.php' \
+            -not -path './tmp_npm/*' \
+            -not -path './includes/vendor/*' \
+            -print0 | xargs -0 -n1 php -l
 
   entrega:
     name: CD - despliegue FTP
@@ -47,11 +33,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar el build compilado
-        uses: actions/download-artifact@v7
-        with:
-          name: angular-build
-          path: dist/tortasdfabricio/browser
+      - name: Obtener el codigo
+        uses: actions/checkout@v6
 
       - name: Desplegar al servidor por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
@@ -61,5 +44,17 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          local-dir: dist/tortasdfabricio/browser/
+          local-dir: ./
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/tmp_npm/**
+            **/docs/**
+            **/node_modules/**
+            **/includes/vendor/**
+            **/core/cache/data/**
+            **/core/logs/**
+            **/core/backups/**
+            **/uploads/**
