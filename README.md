@@ -1,4 +1,4 @@
-# Sistema de Pedidos - Equipo 9
+# Sistema Mesa de Partes - Proyecto Final
 
 ## Integrantes
 
@@ -10,16 +10,13 @@
 
 ## Descripción del Proyecto
 
-Aplicación para registrar y consultar pedidos de clientes.
+Registrar Expedientes Judiciales
 
 ## Funcionalidades Principales
 
-- Módulo de clientes (registro y listado)
-- Módulo de productos (registro y listado)
-- Módulo de pedidos (registro y consulta)
-- Validación de datos de los pedidos
-- Módulo de clientes (consulta y filtrado por estado)
-- Módulo de productos (consulta y filtrado por categoría)
+- Módulo de Legajos
+- Módulo de Expedientes
+- Módulo de Notificaciones
 
 ## Tecnologías Utilizadas
 
