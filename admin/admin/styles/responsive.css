@@ -1,0 +1,61 @@
+/* 12. RESPONSIVE MEDIA QUERIES */
+@media (max-width: 960px) {
+
+  html, body {
+    overflow-y: auto; 
+    height: auto;
+  }
+  
+  .admin-layout { 
+    flex-direction: column; 
+    height: auto; 
+    overflow: visible;
+  }
+  
+  .admin-sidebar {
+    width: 100%;
+    height: auto; 
+  }
+
+  .admin-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .admin-main {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 768px) {
+  .detalle-info-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+  .detalle-info-grid div {
+    word-break: break-word; 
+    overflow-wrap: break-word;
+  }
+  .admin-table-wrapper {
+    margin-bottom: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-row { flex-direction: column; }
+  .form-grid { flex-direction: column; }
+  
+  .admin-sidebar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-menu {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

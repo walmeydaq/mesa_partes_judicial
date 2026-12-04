@@ -1,0 +1,144 @@
+.sorteo-live-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #f8fafc;
+    background: #0b1020;
+    overflow-x: hidden;
+}
+.sorteo-live-bg {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #1e293b 0%, #0b1020 70%);
+    z-index: 0;
+}
+.sorteo-live-header, .sorteo-live-main {
+    position: relative;
+    z-index: 1;
+}
+.sorteo-live-header {
+    text-align: center;
+    padding: 24px 16px 8px;
+}
+.sorteo-live-logo {
+    max-height: 72px;
+    margin-bottom: 12px;
+}
+.sorteo-live-header h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+.sorteo-live-sub {
+    opacity: 0.8;
+    margin: 8px 0 0;
+}
+.sorteo-live-main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px 40px;
+}
+.sorteo-live-sidebar {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 20px;
+}
+.sorteo-live-sidebar label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+.sorteo-live-sidebar select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+.elegibles-count {
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+.btn-sortear {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    cursor: pointer;
+    margin-bottom: 24px;
+}
+.btn-sortear:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.historial-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+}
+.historial-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sorteo-live-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.shuffle-display {
+    font-size: clamp(2rem, 8vw, 4rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: #fbbf24;
+}
+.animacion-wrap.shuffling .shuffle-display {
+    animation: pulse 0.15s ease infinite;
+}
+@keyframes pulse {
+    50% { opacity: 0.5; transform: scale(1.02); }
+}
+.ganador-panel {
+    text-align: center;
+    padding: 40px;
+    animation: popIn 0.6s ease;
+}
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.ganador-label {
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: #fbbf24;
+    margin-bottom: 12px;
+}
+.ganador-nombre {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+}
+.ganador-ticket {
+    font-size: 1.5rem;
+    margin-top: 12px;
+    color: #86efac;
+}
+.ganador-dni {
+    margin-top: 8px;
+    opacity: 0.85;
+}
+@media (max-width: 768px) {
+    .sorteo-live-main { grid-template-columns: 1fr; }
+}

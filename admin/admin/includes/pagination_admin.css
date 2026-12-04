@@ -1,0 +1,153 @@
+/**
+ * Estilos compartidos de AdminPagination (admin + panel usuario).
+ * Variables con fallback para --admin-* (admin) y --color-* (sitio público).
+ */
+.admin-pagination-root,
+.pagination-area.admin-pagination-bar {
+  --pg-primary: var(--admin-primary, var(--color-primary, #2563eb));
+  --pg-primary-soft: var(--admin-primary-soft, color-mix(in srgb, var(--color-primary, #2563eb) 18%, transparent));
+  --pg-border: var(--admin-border, var(--color-border-light, #e5e7eb));
+  --pg-text-muted: var(--admin-text-muted, var(--color-text-medium, #64748b));
+  --pg-text-main: var(--admin-text-main, var(--color-text-dark, #1e293b));
+  --pg-surface: var(--admin-surface, var(--color-surface, #fff));
+}
+
+.pagination-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--pg-border);
+}
+
+.pagination-info {
+  font-size: 0.85rem;
+  color: var(--pg-text-muted);
+}
+
+.pagination-info span {
+  font-weight: 700;
+  color: var(--pg-text-main);
+}
+
+.pagination-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-pagination-root {
+  margin-top: 15px;
+}
+
+.admin-pagination-bar {
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.admin-pagination-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.admin-pagination-info span {
+  color: var(--pg-primary);
+}
+
+.admin-pagination-per-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-pagination-per-label {
+  font-size: 0.82rem;
+  color: var(--pg-text-muted);
+  margin: 0;
+}
+
+.admin-pagination-per-select {
+  width: auto;
+  min-width: 4.5rem;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border: 1px solid var(--pg-border);
+  border-radius: 6px;
+  background: var(--pg-surface);
+  color: var(--pg-text-main);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.admin-pagination-per-select:focus {
+  border-color: var(--pg-primary);
+}
+
+.admin-pagination-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--pg-border);
+  background: var(--pg-surface);
+  color: var(--pg-text-main);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-pagination-btn:hover:not(:disabled) {
+  border-color: var(--pg-primary);
+  color: var(--pg-primary);
+  box-shadow: 0 2px 8px var(--pg-primary-soft);
+}
+
+.admin-pagination-btn.is-active {
+  background: var(--pg-primary);
+  border-color: var(--pg-primary);
+  color: #fff;
+  cursor: default;
+}
+
+.admin-pagination-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  color: var(--pg-text-muted);
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .admin-pagination-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-pagination-nav {
+    justify-content: center;
+  }
+
+  .admin-pagination-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

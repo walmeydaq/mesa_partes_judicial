@@ -1,0 +1,23 @@
+/*PACIENTES*/
+    .tabs-container { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #eee; }
+    .tab-btn { padding: 10px 20px; cursor: pointer; border: none; background: none; font-weight: 600; color: #666; }
+    .tab-btn.active { color: var(--admin-primary); border-bottom: 2px solid var(--admin-primary); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.3s; }
+    
+/*PROGRAMAR CITA*/
+    .modal-row { display: grid; grid-template-columns: 140px 1fr; gap: 10px; margin-bottom: 12px; align-items: center; }
+    .modal-row label { font-weight: bold; color: #555; text-transform: uppercase; font-size: 0.8rem; }
+    .badge-PROGRAMADO { background: #e0f2fe; color: #0369a1; }
+    .badge-REPROGRAMADO { background: #fef9c3; color: #854d0e; }
+    .badge-ANULADO { background: #fee2e2; color: #991b1b; }
+    .badge-NOASISTIO { background: #f3f4f6; color: #374151; }
+    .search-container { display: flex; gap: 5px; }
+    .btn-search { background-color: #0369a1; color: white; border: none; padding: 0 10px; border-radius: 4px; cursor: pointer; font-size: 0.75rem; transition: background 0.2s; }
+    .btn-search:hover { background-color: #024d76; }    
+
+/* ESTILOS DE PAGINACIÓN */
+    .pagination { display: flex; gap: 5px; justify-content: center; margin-top: 20px; padding: 10px; flex-wrap: wrap; }
+    .pagination button { min-width: 35px; height: 35px; border-radius: 6px; cursor: pointer; border: 1px solid #ddd; transition: 0.3s; background: #fff; }
+    .pagination button.primary { background: var(--admin-primary); color: white; border-color: var(--admin-primary); }
+    .pagination span { align-self: center; padding: 0 5px; color: #888; }

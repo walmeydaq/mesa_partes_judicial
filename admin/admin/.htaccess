@@ -1,0 +1,36 @@
+RewriteEngine On
+RewriteBase /admin/
+
+# Redirigir rutas antiguas modules/modulo/archivo.php → slug limpio
+RewriteCond %{THE_REQUEST} \s/+admin/modules/([a-z0-9_]+)/([a-z0-9_]+)\.php[\s?] [NC]
+RewriteCond %1 =%2
+RewriteRule ^modules/ /admin/%1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+admin/modules/([a-z0-9_]+)/([a-z0-9_]+)\.php[\s?] [NC]
+RewriteCond %1 !=%2
+RewriteRule ^modules/ /admin/%1/%2 [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^$ index.php [L,QSA,NC]
+
+# Alias de módulos cuyo archivo principal no coincide con el nombre de carpeta
+RewriteRule ^productos_comentarios/?$ modules/productos_comentarios/comentarios.php [L,QSA,NC]
+RewriteRule ^sesiones/?$ modules/sesiones/lista_sesiones.php [L,QSA,NC]
+RewriteRule ^sorteo_live\.php$ modules/sorteos/sorteo_live.php [L,QSA,NC]
+RewriteRule ^sorteo_live/?$ modules/sorteos/sorteo_live.php [L,QSA,NC]
+RewriteRule ^modules/sorteos/sorteo_live/?$ modules/sorteos/sorteo_live.php [L,QSA,NC]
+RewriteRule ^sorteos_ganadores\.php$ modules/sorteos/sorteos_ganadores.php [L,QSA,NC]
+RewriteRule ^sorteos_ganadores/?$ modules/sorteos/sorteos_ganadores.php [L,QSA,NC]
+RewriteRule ^modules/sorteos/sorteos_ganadores/?$ modules/sorteos/sorteos_ganadores.php [L,QSA,NC]
+
+# Módulo principal: /admin/publicaciones → modules/publicaciones/publicaciones.php
+RewriteRule ^([a-z0-9_]+)/?$ modules/$1/$1.php [L,QSA,NC]
+
+# Subpáginas: /admin/caja/caja_movimientos → modules/caja/caja_movimientos.php
+RewriteRule ^([a-z0-9_]+)/([a-z0-9_]+)/?$ modules/$1/$2.php [L,QSA,NC]
+
+# Impresión en subcarpeta: /admin/caja/imprimir/imprimir_caja → modules/caja/imprimir/imprimir_caja.php
+RewriteRule ^([a-z0-9_]+)/imprimir/([a-z0-9_]+)/?$ modules/$1/imprimir/$2.php [L,QSA,NC]

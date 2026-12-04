@@ -1,0 +1,137 @@
+/* --- SUBMENÚ ACORDEÓN --- */
+.menu-item-has-children {
+    display: flex;
+    flex-direction: column;
+}
+
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    /* Transición suave para apertura y cierre (retroacción) */
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    margin: 0 5px;
+}
+
+/* Solo se expande cuando tiene la clase .open */
+.menu-item-has-children.open .submenu {
+    max-height: 200px; 
+    margin-bottom: 8px;
+    padding: 5px 0;
+}
+
+.submenu-link {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    color: rgba(229, 231, 235, 0.8);
+    gap: 10px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.submenu-link:hover, .submenu-link.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Flecha que rota al abrir */
+.arrow-icon {
+    margin-left: auto;
+    font-size: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+.menu-item-has-children.open .arrow-icon {
+    transform: rotate(180deg);
+}
+
+.menu-link.active {
+    background: #e5e7eb;
+    color: #111827;
+    opacity: 1;
+}
+
+/* Botón de colapso en escritorio ajustado */
+.admin-sidebar {
+    position: relative; /* Necesario para el posicionamiento absoluto del botón cite: 8 */
+}
+
+.desktop-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 28px;        /* Tamaño pequeño cite: 8 */
+    height: 28px;       /* Tamaño pequeño cite: 8 */
+    border-radius: 4px;
+    cursor: pointer;
+    position: absolute; /* Posicionamiento libre cite: 8 */
+    right: 10px;        /* Alineado a la derecha cite: 8 */
+    top: 10px;          /* En la parte superior cite: 8 */
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.desktop-toggle-btn:hover {
+    background: var(--admin-primary); /* Resalte al pasar el mouse cite: 8 */
+}
+
+/* Ajuste del sidebar contraído */
+@media (min-width: 961px) {
+    .admin-sidebar.collapsed {
+        width: 70px !important;
+    }
+
+    /* Centrar el botón cuando el menú está pequeño */
+    .admin-sidebar.collapsed .desktop-toggle-btn {
+        right: 21px; /* Centrado visual en el ancho de 70px cite: 8 */
+    }
+
+    .admin-sidebar.collapsed .brand-name,
+    .admin-sidebar.collapsed .mini-info,
+    .admin-sidebar.collapsed .menu-link__label {
+        display: none;
+    }
+
+    .admin-sidebar.collapsed .menu-link {
+        position: relative;
+        justify-content: center;
+    }
+
+    .admin-sidebar.collapsed .admin-menu-badge {
+        position: absolute;
+        top: 2px;
+        right: 4px;
+        margin-left: 0;
+        min-width: 1.05rem;
+        height: 1.05rem;
+        padding: 0 0.28rem;
+        font-size: 0.6rem;
+    }
+
+    .admin-sidebar.collapsed .admin-user-mini {
+        padding: 10px 5px;
+        justify-content: center;
+    }
+
+    .admin-sidebar.collapsed .menu-link i {
+        margin-right: 0;
+        font-size: 1.2rem;
+    }
+
+    /* Rotación del icono cite: 8 */
+    .admin-sidebar.collapsed .desktop-toggle-btn i {
+        transform: rotate(180deg);
+    }
+}
+
+/* Ocultar en móviles cite: 8 */
+@media (max-width: 960px) {
+    .desktop-toggle-btn {
+        display: none !important;
+    }
+}
